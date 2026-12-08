@@ -2222,7 +2222,7 @@ function TripSplitWorkspace() {
     return (
       <div className="min-h-screen bg-[#F8FAFC] text-slate-900 antialiased flex flex-col">
         {toast && (
-          <div className="fixed bottom-5 right-5 z-50 bg-slate-900/95 backdrop-blur text-white text-xs font-medium px-4 py-3 rounded-xl shadow-lg border border-slate-700/80 flex items-center gap-2.5 max-w-sm">
+          <div role="status" aria-live="polite" className="fixed bottom-5 right-5 z-50 bg-slate-900/95 backdrop-blur text-white text-xs font-medium px-4 py-3 rounded-xl shadow-lg border border-slate-700/80 flex items-center gap-2.5 max-w-sm">
             <CheckCircle2 className="w-4 h-4 text-emerald-400 shrink-0" />
             <span>{toast}</span>
           </div>
@@ -2400,27 +2400,33 @@ function TripSplitWorkspace() {
 
                     <div className="grid grid-cols-3 gap-2.5">
                       <div>
-                        <label className="block text-[10px] font-semibold text-slate-400 mb-1">Start Date</label>
+                        <label htmlFor="trip-start-date" className="block text-[10px] font-semibold text-slate-400 mb-1">Start Date</label>
                         <input
+                          id="trip-start-date"
                           type="date"
+                          aria-label="Start Date"
                           value={newTripStart}
                           onChange={(e) => setNewTripStart(e.target.value)}
                           className="w-full px-2.5 py-2 rounded-xl border border-slate-200 text-xs"
                         />
                       </div>
                       <div>
-                        <label className="block text-[10px] font-semibold text-slate-400 mb-1">End Date</label>
+                        <label htmlFor="trip-end-date" className="block text-[10px] font-semibold text-slate-400 mb-1">End Date</label>
                         <input
+                          id="trip-end-date"
                           type="date"
+                          aria-label="End Date"
                           value={newTripEnd}
                           onChange={(e) => setNewTripEnd(e.target.value)}
                           className="w-full px-2.5 py-2 rounded-xl border border-slate-200 text-xs"
                         />
                       </div>
                       <div>
-                        <label className="block text-[10px] font-semibold text-slate-400 mb-1">Budget Cap (₹)</label>
+                        <label htmlFor="trip-budget-cap" className="block text-[10px] font-semibold text-slate-400 mb-1">Budget Cap (₹)</label>
                         <input
+                          id="trip-budget-cap"
                           type="number"
+                          aria-label="Budget Cap in Rupees"
                           placeholder="15000"
                           value={newTripBudget}
                           onChange={(e) => setNewTripBudget(e.target.value)}
@@ -2651,11 +2657,13 @@ function TripSplitWorkspace() {
                     </div>
 
                     <div className="flex items-center justify-between bg-slate-50 px-3.5 py-2 rounded-xl border border-slate-200/80">
-                      <span className="text-xs text-slate-600 font-medium">
+                      <label htmlFor="join-day-input" className="text-xs text-slate-600 font-medium">
                         Which day are you joining? (Earlier bills auto-excluded)
-                      </span>
+                      </label>
                       <input
+                        id="join-day-input"
                         type="number"
+                        aria-label="Join Day Number"
                         min={1}
                         max={previewMatchedTrip?.totalDays || 30}
                         value={joinDay}
@@ -2736,7 +2744,7 @@ function TripSplitWorkspace() {
   return (
     <div className="min-h-screen bg-[#F8FAFC] text-slate-900 antialiased pb-16">
       {toast && (
-        <div className="fixed bottom-5 right-5 z-50 bg-slate-900/95 backdrop-blur text-white text-xs font-medium px-4 py-3 rounded-xl shadow-lg border border-slate-700/80 flex items-center gap-2.5 max-w-sm">
+        <div role="status" aria-live="polite" className="fixed bottom-5 right-5 z-50 bg-slate-900/95 backdrop-blur text-white text-xs font-medium px-4 py-3 rounded-xl shadow-lg border border-slate-700/80 flex items-center gap-2.5 max-w-sm">
           <CheckCircle2 className="w-4 h-4 text-emerald-400 shrink-0" />
           <span>{toast}</span>
         </div>
@@ -3105,7 +3113,7 @@ function TripSplitWorkspace() {
         )}
 
         {/* CLEAN 4-TAB WORKSPACE NAVIGATION */}
-        <nav className="flex items-center gap-1.5 bg-slate-200/60 p-1 rounded-2xl overflow-x-auto w-full sm:w-fit">
+        <nav role="tablist" aria-label="TripSplit Workspace Sections" className="flex items-center gap-1.5 bg-slate-200/60 p-1 rounded-2xl overflow-x-auto w-full sm:w-fit">
           {[
             { id: 'ledger', label: 'Overview & Ledger', icon: Receipt, badge: trip.expenses.length },
             { id: 'route', label: 'Route & Maps', icon: MapPin, badge: trip.stops.length },
@@ -3117,6 +3125,8 @@ function TripSplitWorkspace() {
             return (
               <button
                 key={t.id}
+                role="tab"
+                aria-selected={active}
                 onClick={() => setActiveTab(t.id)}
                 className={`inline-flex items-center gap-2 px-4 py-2 rounded-xl text-xs font-semibold transition-all whitespace-nowrap ${
                   active
@@ -3155,6 +3165,7 @@ function TripSplitWorkspace() {
 
               <div className="flex items-center gap-2 flex-wrap">
                 <select
+                  aria-label="Filter expenses by day"
                   value={filterDay}
                   onChange={(e) => setFilterDay(e.target.value)}
                   className="px-3 py-2 rounded-xl bg-white border border-slate-200 text-xs font-semibold text-slate-700 focus:outline-none"
@@ -3168,6 +3179,7 @@ function TripSplitWorkspace() {
                 </select>
 
                 <select
+                  aria-label="Filter expenses by category"
                   value={filterCategory}
                   onChange={(e) => setFilterCategory(e.target.value)}
                   className="px-3 py-2 rounded-xl bg-white border border-slate-200 text-xs font-semibold text-slate-700 focus:outline-none"
@@ -4303,7 +4315,7 @@ function TripSplitWorkspace() {
 
       {/* MODAL 1: MID-TRIP EARLY EXIT & RECALCULATION PREVIEW */}
       {exitModalMember && (
-        <div className="fixed inset-0 z-50 bg-slate-900/45 backdrop-blur-xs flex items-center justify-center p-4 overflow-y-auto">
+        <div role="dialog" aria-modal="true" aria-label="Mark Member Left Early" className="fixed inset-0 z-50 bg-slate-900/45 backdrop-blur-xs flex items-center justify-center p-4 overflow-y-auto">
           <div className="bg-white rounded-2xl max-w-lg w-full p-6 shadow-2xl border border-slate-200 space-y-4 my-8">
             <div className="flex items-start justify-between gap-3 border-b border-slate-100 pb-3">
               <div>
@@ -4439,7 +4451,7 @@ function TripSplitWorkspace() {
 
       {/* MODAL 2: ADD EXPENSE */}
       {showAddExpense && (
-        <div className="fixed inset-0 z-50 bg-slate-900/45 backdrop-blur-xs flex items-center justify-center p-4 overflow-y-auto">
+        <div role="dialog" aria-modal="true" aria-label="Add Trip Expense" className="fixed inset-0 z-50 bg-slate-900/45 backdrop-blur-xs flex items-center justify-center p-4 overflow-y-auto">
           <div className="bg-white rounded-2xl max-w-md w-full p-6 shadow-2xl border border-slate-200 space-y-4 my-8">
             <div className="flex items-center justify-between border-b border-slate-100 pb-3">
               <h3 className="text-base font-bold text-slate-900">
@@ -4613,7 +4625,7 @@ function TripSplitWorkspace() {
 
       {/* MODAL 3: MANUAL REBALANCE EXPENSE */}
       {activeRebalanceExp && (
-        <div className="fixed inset-0 z-50 bg-slate-900/45 backdrop-blur-xs flex items-center justify-center p-4 overflow-y-auto">
+        <div role="dialog" aria-modal="true" aria-label="Rebalance Expense Shares" className="fixed inset-0 z-50 bg-slate-900/45 backdrop-blur-xs flex items-center justify-center p-4 overflow-y-auto">
           <div className="bg-white rounded-2xl max-w-md w-full p-6 shadow-2xl border border-slate-200 space-y-4 my-8">
             <div className="flex items-start justify-between gap-2 border-b border-slate-100 pb-3">
               <div>
@@ -4718,7 +4730,7 @@ function TripSplitWorkspace() {
 
       {/* MODAL 4: ADD / INSERT STOP */}
       {showAddStop && (
-        <div className="fixed inset-0 z-50 bg-slate-900/45 backdrop-blur-xs flex items-center justify-center p-4">
+        <div role="dialog" aria-modal="true" aria-label="Add Route Stop" className="fixed inset-0 z-50 bg-slate-900/45 backdrop-blur-xs flex items-center justify-center p-4">
           <div className="bg-white rounded-2xl max-w-md w-full p-6 shadow-2xl border border-slate-200 space-y-4">
             <div className="flex items-center justify-between">
               <h3 className="text-base font-bold text-slate-900">Add Route Stop</h3>
@@ -4752,7 +4764,7 @@ function TripSplitWorkspace() {
 
       {/* MODAL 5: CALCULATION RULES */}
       {showReadmeModal && (
-        <div className="fixed inset-0 z-50 bg-slate-900/45 backdrop-blur-xs flex items-center justify-center p-4 overflow-y-auto">
+        <div role="dialog" aria-modal="true" aria-label="Splitting and Settlement Rules" className="fixed inset-0 z-50 bg-slate-900/45 backdrop-blur-xs flex items-center justify-center p-4 overflow-y-auto">
           <div className="bg-white rounded-2xl max-w-xl w-full p-6 shadow-2xl border border-slate-200 space-y-4 my-8">
             <div className="flex items-center justify-between border-b border-slate-100 pb-3">
               <h3 className="text-base font-bold text-slate-900">TripSplit — Splitting & Settlement Rules</h3>
@@ -4785,6 +4797,17 @@ function TripSplitWorkspace() {
     </div>
   );
 }
+
+export {
+  isMemberEligibleOnDay,
+  isValidGmail,
+  isValidPhone,
+  computeEqualSplitPaise,
+  computeTripFinancials,
+  analyzeMidTripExit,
+  mergeTripStates,
+  parseInviteFromRaw,
+};
 
 export default function App() {
   return (
