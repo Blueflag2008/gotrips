@@ -1,4 +1,4 @@
-import React, { useState, useEffect, useRef, useMemo } from 'react';
+import React, { useState, useEffect, useRef, useMemo, useCallback } from 'react';
 
 // ============================================================================
 // REACT-18 SAFE INLINE SVG ICON COMPONENTS (ZERO EXTERNAL VERSION MISMATCH)
@@ -35,6 +35,8 @@ const Calendar = makeIcon(<><rect x="3" y="4" width="18" height="18" rx="2" ry="
 const Car = makeIcon(<><path d="M19 17h2c.6 0 1-.4 1-1v-3c0-.9-.7-1.7-1.5-1.9C18.7 10.6 16 10 16 10s-1.3-1.4-2.2-2.3c-.5-.4-1.1-.7-1.8-.7H5c-.6 0-1.1.4-1.4.9l-1.4 2.9A3.7 3.7 0 0 0 2 12v4c0 .6.4 1 1 1h2" /><circle cx="7" cy="17" r="2" /><path d="M9 17h6" /><circle cx="17" cy="17" r="2" /></>);
 const Check = makeIcon(<polyline points="20 6 9 17 4 12" />);
 const CheckCircle2 = makeIcon(<><circle cx="12" cy="12" r="10" /><path d="m9 12 2 2 4-4" /></>);
+const Clock = makeIcon(<><circle cx="12" cy="12" r="10" /><polyline points="12 6 12 12 16 14" /></>);
+const Cloud = makeIcon(<><path d="M17.5 19H9a7 7 0 1 1 6.71-9h1.79a4.5 4.5 0 1 1 0 9Z" /></>);
 const Compass = makeIcon(<><circle cx="12" cy="12" r="10" /><polygon points="16.24 7.76 14.12 14.12 7.76 16.24 9.88 9.88 16.24 7.76" /></>);
 const Copy = makeIcon(<><rect x="9" y="9" width="13" height="13" rx="2" ry="2" /><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1" /></>);
 const Download = makeIcon(<><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" /><polyline points="7 10 12 15 17 10" /><line x1="12" y1="15" x2="12" y2="3" /></>);
@@ -280,13 +282,132 @@ const getLiveNearbyRecommendations = (lat, lng) => {
 };
 
 // ============================================================================
-// SELF-CONTAINED CROSS-DEVICE INVITE URL PAYLOAD CODEC
+// REAL-TIME CROSS-DEVICE CLOUD SYNC + URL PAYLOAD CODEC
 // ============================================================================
+
+const CLOUD_SYNC_BASE = 'https://jsonblob.com/api/jsonBlob';
+
+const createCloudTripBlob = async (tripObj) => {
+  try {
+    const res = await fetch(CLOUD_SYNC_BASE, {
+      method: 'POST',
+      headers: {
+        'Content-Type': 'application/json',
+        Accept: 'application/json',
+      },
+      body: JSON.stringify(tripObj),
+    });
+    if (!res.ok) return null;
+    const xBlob = res.headers.get('X-jsonblob') || res.headers.get('x-jsonblob');
+    const loc = res.headers.get('Location') || res.headers.get('location') || '';
+    const extracted = (xBlob || loc.split('/').pop() || '').trim();
+    return extracted || null;
+  } catch {
+    return null;
+  }
+};
+
+const fetchCloudTripBlob = async (blobId) => {
+  try {
+    if (!blobId) return null;
+    const res = await fetch(`${CLOUD_SYNC_BASE}/${encodeURIComponent(blobId)}`, {
+      method: 'GET',
+      headers: { Accept: 'application/json' },
+    });
+    if (!res.ok) return null;
+    const data = await res.json();
+    if (!data || !data.joinCode || !Array.isArray(data.members)) return null;
+    return data;
+  } catch {
+    return null;
+  }
+};
+
+const updateCloudTripBlob = async (blobId, tripObj) => {
+  try {
+    if (!blobId) return false;
+    const res = await fetch(`${CLOUD_SYNC_BASE}/${encodeURIComponent(blobId)}`, {
+      method: 'PUT',
+      headers: {
+        'Content-Type': 'application/json',
+        Accept: 'application/json',
+      },
+      body: JSON.stringify(tripObj),
+    });
+    return res.ok;
+  } catch {
+    return false;
+  }
+};
+
+// Deterministic merge of two versions of the same trip so concurrent joins/edits never overwrite
+const mergeTripStates = (localTrip, remoteTrip) => {
+  if (!localTrip) return remoteTrip;
+  if (!remoteTrip) return localTrip;
+
+  const memberMap = new Map();
+  const findExistingKey = (m) => {
+    if (memberMap.has(m.id)) return m.id;
+    const g = (m.gmail || '').trim().toLowerCase();
+    const p = (m.phone || '').replace(/\D/g, '');
+    for (const [k, existing] of memberMap.entries()) {
+      if (g && (existing.gmail || '').trim().toLowerCase() === g) return k;
+      if (p && existing.phone && existing.phone.replace(/\D/g, '') === p) return k;
+    }
+    return null;
+  };
+
+  (localTrip.members || []).forEach((m) => {
+    memberMap.set(m.id, { ...m });
+  });
+
+  (remoteTrip.members || []).forEach((rm) => {
+    const matchKey = findExistingKey(rm);
+    if (!matchKey) {
+      memberMap.set(rm.id, { ...rm });
+    } else {
+      const existing = memberMap.get(matchKey);
+      memberMap.set(matchKey, {
+        ...existing,
+        ...rm,
+        id: existing.id,
+        role: existing.role === 'admin' || rm.role === 'admin' ? 'admin' : 'member',
+        joinDay: Math.min(Number(existing.joinDay) || 1, Number(rm.joinDay) || 1),
+        exitDay: rm.exitDay !== null && rm.exitDay !== undefined ? rm.exitDay : existing.exitDay,
+        joinedAt: existing.joinedAt || rm.joinedAt,
+      });
+    }
+  });
+
+  const mergedMembers = Array.from(memberMap.values());
+
+  const expenseMap = new Map();
+  (localTrip.expenses || []).forEach((e) => expenseMap.set(e.id, e));
+  (remoteTrip.expenses || []).forEach((e) => {
+    if (!expenseMap.has(e.id) || (remoteTrip.updatedAt || 0) >= (localTrip.updatedAt || 0)) {
+      expenseMap.set(e.id, e);
+    }
+  });
+  const mergedExpenses = Array.from(expenseMap.values());
+
+  const useRemoteMeta = (remoteTrip.updatedAt || 0) > (localTrip.updatedAt || 0);
+
+  return {
+    ...(useRemoteMeta ? remoteTrip : localTrip),
+    id: localTrip.id || remoteTrip.id,
+    syncBlobId: localTrip.syncBlobId || remoteTrip.syncBlobId || null,
+    mode: mergedMembers.length > 1 ? 'group' : (useRemoteMeta ? remoteTrip.mode : localTrip.mode),
+    members: mergedMembers,
+    expenses: mergedExpenses,
+    updatedAt: Math.max(localTrip.updatedAt || 0, remoteTrip.updatedAt || 0),
+  };
+};
 
 const encodeTripPayload = (trip) => {
   try {
     const compact = {
       id: trip.id,
+      syncBlobId: trip.syncBlobId || null,
       mode: trip.mode,
       name: trip.name,
       joinCode: trip.joinCode,
@@ -296,6 +417,7 @@ const encodeTripPayload = (trip) => {
       endDate: trip.endDate,
       budgetPaise: trip.budgetPaise,
       status: trip.status,
+      updatedAt: trip.updatedAt || Date.now(),
       members: trip.members,
       stops: trip.stops,
       expenses: (trip.expenses || []).map((e) => ({
@@ -338,6 +460,7 @@ const decodeTripPayload = (encoded) => {
     return {
       ...parsed,
       id: parsed.id || `trip-shared-${parsed.joinCode}`,
+      syncBlobId: parsed.syncBlobId || null,
       expenses: Array.isArray(parsed.expenses) ? parsed.expenses : [],
       stops: Array.isArray(parsed.stops) ? parsed.stops : [],
     };
@@ -348,7 +471,7 @@ const decodeTripPayload = (encoded) => {
 
 const parseInviteFromRaw = (raw) => {
   const trimmed = (raw || '').trim();
-  if (!trimmed) return { code: '', sharedTrip: null };
+  if (!trimmed) return { code: '', blobId: null, sharedTrip: null };
 
   try {
     if (trimmed.includes('://') || trimmed.includes('?') || trimmed.includes('join=')) {
@@ -357,10 +480,15 @@ const parseInviteFromRaw = (raw) => {
         : `https://tripsplit.app/${trimmed.replace(/^[/?]+/, '?')}`;
       const u = new URL(normalizedUrl);
       const code = (u.searchParams.get('join') || '').trim().toUpperCase();
+      const blobId = (u.searchParams.get('b') || '').trim() || null;
       const p = u.searchParams.get('p') || '';
       const sharedTrip = decodeTripPayload(p);
+      if (sharedTrip && blobId && !sharedTrip.syncBlobId) {
+        sharedTrip.syncBlobId = blobId;
+      }
       return {
         code: code || (sharedTrip?.joinCode || '').toUpperCase(),
+        blobId: blobId || sharedTrip?.syncBlobId || null,
         sharedTrip,
       };
     }
@@ -369,13 +497,18 @@ const parseInviteFromRaw = (raw) => {
   }
 
   const joinMatch = trimmed.match(/[?&]join=([a-zA-Z0-9_-]+)/i);
+  const blobMatch = trimmed.match(/[?&]b=([a-zA-Z0-9_-]+)/i);
   const payloadMatch = trimmed.match(/[?&]p=([a-zA-Z0-9_-]+)/i);
   const sharedTrip = payloadMatch ? decodeTripPayload(payloadMatch[1]) : null;
+  const blobId = (blobMatch ? blobMatch[1] : sharedTrip?.syncBlobId) || null;
+  if (sharedTrip && blobId && !sharedTrip.syncBlobId) {
+    sharedTrip.syncBlobId = blobId;
+  }
   const code = joinMatch
     ? joinMatch[1].toUpperCase()
     : sharedTrip?.joinCode?.toUpperCase() || trimmed.toUpperCase();
 
-  return { code, sharedTrip };
+  return { code, blobId, sharedTrip };
 };
 
 const isValidGmail = (email) => /^[a-zA-Z0-9._%+-]+@gmail\.com$/i.test((email || '').trim());
@@ -421,6 +554,15 @@ const formatTripDayDate = (startDateStr, dayNum) => {
   if (isNaN(base.getTime())) return `Day ${dayNum}`;
   base.setDate(base.getDate() + (dayNum - 1));
   return base.toLocaleDateString('en-IN', { day: 'numeric', month: 'short' });
+};
+
+const formatJoinedTime = (iso) => {
+  if (!iso) return 'Trip Launch';
+  const d = new Date(iso);
+  if (isNaN(d.getTime())) return 'Trip Launch';
+  return d.toLocaleTimeString('en-IN', { hour: '2-digit', minute: '2-digit' }) +
+    ' · ' +
+    d.toLocaleDateString('en-IN', { day: 'numeric', month: 'short' });
 };
 
 const computeEqualSplitPaise = (totalPaise, participantIds, payerId) => {
@@ -650,14 +792,17 @@ const analyzeMidTripExit = (trip, memberId, exitDay) => {
 };
 
 // ============================================================================
-// PRE-LOADED SAMPLE WORKSPACES (AVAILABLE VIA JOIN CODE OR RESUME)
+// SAMPLE WORKSPACES (AVAILABLE VIA JOIN CODE OR YOUR SAVED GROUPS)
 // ============================================================================
 
 const INITIAL_WORKSPACE = {
   activeTripId: 'trip-raj-2026',
+  activeUserId: 'm1',
+  hasEnteredWorkspace: false,
   trips: {
     'trip-raj-2026': {
       id: 'trip-raj-2026',
+      syncBlobId: null,
       mode: 'group',
       name: 'Rajasthan Heritage & Lakes Expedition',
       joinCode: 'RAJ202',
@@ -667,11 +812,12 @@ const INITIAL_WORKSPACE = {
       endDate: '2026-12-15',
       budgetPaise: 2000000,
       status: 'active',
+      updatedAt: 1733600000000,
       members: [
-        { id: 'm1', name: 'Aman Sharma', gmail: 'aman.sharma@gmail.com', phone: '+91 98765 43210', authMethod: 'gmail', tagName: '@aman_lead', avatarEmoji: '👑', role: 'admin', joinDay: 1, exitDay: null, avatarColor: 'bg-indigo-600' },
-        { id: 'm2', name: 'Riya Verma', gmail: 'riya.verma@gmail.com', phone: '', authMethod: 'gmail', tagName: '@riya_explorer', avatarEmoji: '📸', role: 'member', joinDay: 1, exitDay: null, avatarColor: 'bg-emerald-600' },
-        { id: 'm3', name: 'Karan Patel', gmail: '', phone: '+91 98112 33445', authMethod: 'phone', tagName: '@karan_rider', avatarEmoji: '🏍️', role: 'member', joinDay: 1, exitDay: null, avatarColor: 'bg-amber-600' },
-        { id: 'm4', name: 'Neha Gupta', gmail: 'neha.gupta@gmail.com', phone: '', authMethod: 'gmail', tagName: '@neha_late', avatarEmoji: '🍜', role: 'member', joinDay: 4, exitDay: null, avatarColor: 'bg-rose-600' },
+        { id: 'm1', name: 'Aman Sharma', gmail: 'aman.sharma@gmail.com', phone: '+91 98765 43210', authMethod: 'gmail', tagName: '@aman_lead', avatarEmoji: '👑', role: 'admin', joinDay: 1, exitDay: null, avatarColor: 'bg-indigo-600', joinedVia: 'Trip Host' },
+        { id: 'm2', name: 'Riya Verma', gmail: 'riya.verma@gmail.com', phone: '', authMethod: 'gmail', tagName: '@riya_explorer', avatarEmoji: '📸', role: 'member', joinDay: 1, exitDay: null, avatarColor: 'bg-emerald-600', joinedVia: 'Invite Link' },
+        { id: 'm3', name: 'Karan Patel', gmail: '', phone: '+91 98112 33445', authMethod: 'phone', tagName: '@karan_rider', avatarEmoji: '🏍️', role: 'member', joinDay: 1, exitDay: null, avatarColor: 'bg-amber-600', joinedVia: 'Join Code' },
+        { id: 'm4', name: 'Neha Gupta', gmail: 'neha.gupta@gmail.com', phone: '', authMethod: 'gmail', tagName: '@neha_late', avatarEmoji: '🍜', role: 'member', joinDay: 4, exitDay: null, avatarColor: 'bg-rose-600', joinedVia: 'Invite Link' },
       ],
       stops: [
         { id: 's1', city: 'Delhi', arrivalDay: 1, departureDay: 1, duration: 'Origin', notes: 'Assemble at NDLS Platform 1 at 06:00 AM.', modeToNext: 'train' },
@@ -745,6 +891,7 @@ const INITIAL_WORKSPACE = {
     },
     'trip-coorg-solo': {
       id: 'trip-coorg-solo',
+      syncBlobId: null,
       mode: 'solo',
       name: 'Coorg Coffee Estates Solo Escape',
       joinCode: 'CRG101',
@@ -754,8 +901,9 @@ const INITIAL_WORKSPACE = {
       endDate: '2026-12-21',
       budgetPaise: 1200000,
       status: 'active',
+      updatedAt: 1733600000000,
       members: [
-        { id: 'solo-1', name: 'Aman Sharma', gmail: 'aman.sharma@gmail.com', phone: '+91 98765 43210', authMethod: 'gmail', tagName: '@aman_solo', avatarEmoji: '🧭', role: 'admin', joinDay: 1, exitDay: null, avatarColor: 'bg-teal-600' },
+        { id: 'solo-1', name: 'Aman Sharma', gmail: 'aman.sharma@gmail.com', phone: '+91 98765 43210', authMethod: 'gmail', tagName: '@aman_solo', avatarEmoji: '🧭', role: 'admin', joinDay: 1, exitDay: null, avatarColor: 'bg-teal-600', joinedVia: 'Trip Host' },
       ],
       stops: [
         { id: 'cs1', city: 'Bengaluru', arrivalDay: 1, departureDay: 1, duration: 'Origin', notes: 'Early morning drive via NH75.', modeToNext: 'cab' },
@@ -792,8 +940,8 @@ const INITIAL_WORKSPACE = {
   },
 };
 
-const STORAGE_KEY = 'tripsplit_remodeled_v7_state';
-const CHANNEL_NAME = 'tripsplit_remodeled_v7_channel';
+const STORAGE_KEY = 'tripsplit_persistent_v8_state';
+const CHANNEL_NAME = 'tripsplit_persistent_v8_channel';
 
 // ============================================================================
 // RUNTIME ERROR BOUNDARY
@@ -853,7 +1001,11 @@ function TripSplitWorkspace() {
       if (saved) {
         const parsed = JSON.parse(saved);
         if (parsed?.trips && parsed?.activeTripId && parsed.trips[parsed.activeTripId]) {
-          return parsed;
+          return {
+            ...INITIAL_WORKSPACE,
+            ...parsed,
+            hasEnteredWorkspace: Boolean(parsed.hasEnteredWorkspace),
+          };
         }
       }
     } catch {
@@ -862,16 +1014,18 @@ function TripSplitWorkspace() {
     return INITIAL_WORKSPACE;
   });
 
-  // Always start on the clean 2-option Landing Screen ("Start Meeting / Trip" vs "Join Meeting / Trip")
-  const [hasEnteredWorkspace, setHasEnteredWorkspace] = useState(false);
   const [landingChoice, setLandingChoice] = useState('start'); // 'start' | 'join'
   const [landingError, setLandingError] = useState('');
+  const [cloudStatus, setCloudStatus] = useState('idle'); // 'idle' | 'syncing' | 'live' | 'offline'
+  const [lastSyncedAt, setLastSyncedAt] = useState(null);
 
   const trip = workspace.trips[workspace.activeTripId] || Object.values(workspace.trips)[0];
+  const hasEnteredWorkspace = Boolean(workspace.hasEnteredWorkspace);
+  const activeUserId = workspace.activeUserId || trip.members[0]?.id || 'm1';
+
   const isSoloTrip = trip.mode === 'solo' && trip.members.length === 1;
   const isClosed = trip.status === 'closed';
 
-  const [activeUserId, setActiveUserId] = useState(trip.members[0]?.id || 'm1');
   const [activeTab, setActiveTab] = useState('ledger');
   const [toast, setToast] = useState(null);
   const [copiedCode, setCopiedCode] = useState(false);
@@ -918,6 +1072,7 @@ function TripSplitWorkspace() {
   const [joinTag, setJoinTag] = useState('');
   const [joinAvatar, setJoinAvatar] = useState('🎒');
   const [joinDay, setJoinDay] = useState(1);
+  const [isJoiningRemote, setIsJoiningRemote] = useState(false);
 
   // Add Expense Modal
   const [showAddExpense, setShowAddExpense] = useState(false);
@@ -966,10 +1121,37 @@ function TripSplitWorkspace() {
 
   const fileImportRef = useRef(null);
   const channelRef = useRef(null);
+  const workspaceRef = useRef(workspace);
+  workspaceRef.current = workspace;
 
-  const showToast = (msg) => {
+  const showToast = useCallback((msg) => {
     setToast(msg);
-    setTimeout(() => setToast(null), 3200);
+    setTimeout(() => setToast(null), 3600);
+  }, []);
+
+  const persistWorkspace = useCallback((next) => {
+    try {
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(next));
+      channelRef.current?.postMessage({ type: 'SYNC_WORKSPACE', payload: next });
+    } catch (err) {
+      console.error('Persist error:', err);
+    }
+  }, []);
+
+  const setEnteredWorkspace = (flag) => {
+    setWorkspace((prev) => {
+      const next = { ...prev, hasEnteredWorkspace: flag };
+      persistWorkspace(next);
+      return next;
+    });
+  };
+
+  const setSelectedUserId = (uid) => {
+    setWorkspace((prev) => {
+      const next = { ...prev, activeUserId: uid };
+      persistWorkspace(next);
+      return next;
+    });
   };
 
   // Multi-tab BroadcastChannel sync
@@ -979,7 +1161,11 @@ function TripSplitWorkspace() {
         channelRef.current = new BroadcastChannel(CHANNEL_NAME);
         channelRef.current.onmessage = (ev) => {
           if (ev.data?.type === 'SYNC_WORKSPACE' && ev.data.payload) {
-            setWorkspace(ev.data.payload);
+            setWorkspace((prev) => ({
+              ...ev.data.payload,
+              hasEnteredWorkspace: prev.hasEnteredWorkspace,
+              activeUserId: prev.activeUserId,
+            }));
             setSyncPulse(true);
             setTimeout(() => setSyncPulse(false), 1800);
           }
@@ -997,71 +1183,189 @@ function TripSplitWorkspace() {
     };
   }, []);
 
-  // Auto-detect ?join=CODE&p=... on initial mount -> switches Landing Screen directly to "Join Meeting / Trip"
+  // Auto-detect ?join=CODE&b=BLOB_ID&p=... on initial mount -> switches Landing Screen directly to "Join Meeting / Trip"
   useEffect(() => {
-    try {
-      const { code, sharedTrip } = parseInviteFromRaw(window.location.href);
-      if (code || sharedTrip) {
-        if (sharedTrip) {
+    let cancelled = false;
+    const initFromUrl = async () => {
+      try {
+        const { code, blobId, sharedTrip } = parseInviteFromRaw(window.location.href);
+        if (!code && !sharedTrip && !blobId) return;
+
+        // Clean the query params from the address bar so refreshing later never resets the user's session!
+        try {
+          window.history.replaceState({}, document.title, window.location.pathname);
+        } catch {
+          // Ignore
+        }
+
+        let resolvedTrip = sharedTrip;
+        if (blobId) {
+          const remote = await fetchCloudTripBlob(blobId);
+          if (remote) {
+            resolvedTrip = mergeTripStates(sharedTrip, { ...remote, syncBlobId: blobId });
+          }
+        }
+
+        if (cancelled) return;
+
+        if (resolvedTrip) {
           setWorkspace((prev) => {
             const existing =
-              prev.trips[sharedTrip.id] ||
+              prev.trips[resolvedTrip.id] ||
               Object.values(prev.trips).find(
-                (t) => t.joinCode.toUpperCase() === sharedTrip.joinCode.toUpperCase()
+                (t) => t.joinCode.toUpperCase() === resolvedTrip.joinCode.toUpperCase()
               );
-            if (!existing) {
-              const next = {
-                activeTripId: sharedTrip.id,
-                trips: { ...prev.trips, [sharedTrip.id]: sharedTrip },
-              };
-              try {
-                localStorage.setItem(STORAGE_KEY, JSON.stringify(next));
-              } catch {
-                // Ignore
-              }
-              return next;
-            }
-            return { ...prev, activeTripId: existing.id };
+            const merged = existing ? mergeTripStates(existing, resolvedTrip) : resolvedTrip;
+            const next = {
+              ...prev,
+              activeTripId: merged.id,
+              hasEnteredWorkspace: false,
+              trips: { ...prev.trips, [merged.id]: merged },
+            };
+            persistWorkspace(next);
+            return next;
+          });
+        } else {
+          setWorkspace((prev) => {
+            const next = { ...prev, hasEnteredWorkspace: false };
+            persistWorkspace(next);
+            return next;
           });
         }
-        setJoinInput(code || sharedTrip?.joinCode || '');
+
+        setJoinInput(code || resolvedTrip?.joinCode || '');
         setLandingError('');
         setLandingChoice('join');
-        setHasEnteredWorkspace(false);
+      } catch {
+        // Ignore
       }
-    } catch {
-      // Ignore
-    }
-  }, []);
+    };
+
+    initFromUrl();
+    return () => {
+      cancelled = true;
+    };
+  }, [persistWorkspace]);
+
+  // Real-time cloud sync function for the active trip (Admin & Members stay in sync across devices)
+  const syncActiveTripWithCloud = useCallback(
+    async (notifyIfNewMember = true) => {
+      const currentWs = workspaceRef.current;
+      const currentTrip = currentWs.trips[currentWs.activeTripId];
+      if (!currentTrip) return;
+
+      // If this is a custom trip that doesn't have a cloud blob yet, create one automatically!
+      if (!currentTrip.syncBlobId && !['trip-raj-2026', 'trip-coorg-solo'].includes(currentTrip.id)) {
+        setCloudStatus('syncing');
+        const newBlobId = await createCloudTripBlob(currentTrip);
+        if (newBlobId) {
+          setWorkspace((prev) => {
+            const latestLocal = prev.trips[currentTrip.id] || currentTrip;
+            const updated = { ...latestLocal, syncBlobId: newBlobId };
+            const next = { ...prev, trips: { ...prev.trips, [currentTrip.id]: updated } };
+            persistWorkspace(next);
+            return next;
+          });
+          setCloudStatus('live');
+          setLastSyncedAt(new Date());
+        } else {
+          setCloudStatus('offline');
+        }
+        return;
+      }
+
+      if (!currentTrip.syncBlobId) return;
+
+      setCloudStatus('syncing');
+      const remote = await fetchCloudTripBlob(currentTrip.syncBlobId);
+      if (!remote) {
+        setCloudStatus('offline');
+        return;
+      }
+
+      const prevCount = currentTrip.members.length;
+      const prevIds = new Set(currentTrip.members.map((m) => m.id));
+      const merged = mergeTripStates(currentTrip, { ...remote, syncBlobId: currentTrip.syncBlobId });
+
+      // If local had newer edits than remote, push merged back up
+      if ((currentTrip.updatedAt || 0) > (remote.updatedAt || 0) || merged.members.length > (remote.members?.length || 0)) {
+        await updateCloudTripBlob(currentTrip.syncBlobId, merged);
+      }
+
+      setWorkspace((prev) => {
+        const latestLocal = prev.trips[currentTrip.id] || currentTrip;
+        const finalMerged = mergeTripStates(latestLocal, merged);
+        const next = {
+          ...prev,
+          trips: { ...prev.trips, [currentTrip.id]: finalMerged },
+        };
+        persistWorkspace(next);
+        return next;
+      });
+
+      setCloudStatus('live');
+      setLastSyncedAt(new Date());
+
+      if (notifyIfNewMember && merged.members.length > prevCount) {
+        const newcomers = merged.members.filter((m) => !prevIds.has(m.id));
+        if (newcomers.length > 0) {
+          setSyncPulse(true);
+          setTimeout(() => setSyncPulse(false), 2500);
+          showToast(
+            `🎉 ${newcomers.map((n) => `${n.name} (${n.tagName})`).join(', ')} joined "${merged.name}"!`
+          );
+        }
+      }
+    },
+    [persistWorkspace, showToast]
+  );
+
+  // Poll cloud every 3.5 seconds while inside a trip & on window focus
+  useEffect(() => {
+    if (!hasEnteredWorkspace) return;
+    syncActiveTripWithCloud(false);
+
+    const interval = setInterval(() => {
+      syncActiveTripWithCloud(true);
+    }, 3500);
+
+    const onFocus = () => syncActiveTripWithCloud(true);
+    window.addEventListener('focus', onFocus);
+
+    return () => {
+      clearInterval(interval);
+      window.removeEventListener('focus', onFocus);
+    };
+  }, [hasEnteredWorkspace, trip.id, trip.syncBlobId, syncActiveTripWithCloud]);
 
   // Ensure activeUserId belongs to current trip
   useEffect(() => {
     if (!trip.members.some((m) => m.id === activeUserId)) {
-      setActiveUserId(trip.members[0]?.id || 'm1');
+      setSelectedUserId(trip.members[0]?.id || 'm1');
     }
   }, [trip.id, trip.members, activeUserId]);
 
   const activeUser = trip.members.find((m) => m.id === activeUserId) || trip.members[0];
   const isAdmin = activeUser?.role === 'admin';
 
-  const persistWorkspace = (next) => {
-    try {
-      localStorage.setItem(STORAGE_KEY, JSON.stringify(next));
-      channelRef.current?.postMessage({ type: 'SYNC_WORKSPACE', payload: next });
-    } catch (err) {
-      console.error('Persist error:', err);
-    }
-  };
-
   const updateTrip = (updater) => {
     setWorkspace((prev) => {
       const curr = prev.trips[prev.activeTripId];
-      const nextTrip = typeof updater === 'function' ? updater(curr) : updater;
+      const updatedBody = typeof updater === 'function' ? updater(curr) : updater;
+      const nextTrip = { ...updatedBody, updatedAt: Date.now() };
       const nextWs = {
         ...prev,
         trips: { ...prev.trips, [prev.activeTripId]: nextTrip },
       };
       persistWorkspace(nextWs);
+      if (nextTrip.syncBlobId) {
+        updateCloudTripBlob(nextTrip.syncBlobId, nextTrip).then((ok) => {
+          if (ok) {
+            setCloudStatus('live');
+            setLastSyncedAt(new Date());
+          }
+        });
+      }
       return nextWs;
     });
   };
@@ -1104,6 +1408,7 @@ function TripSplitWorkspace() {
         (sharedTrip && t.id === sharedTrip.id) ||
         t.joinCode.toUpperCase() === code
     );
+    if (localMatch && sharedTrip) return mergeTripStates(localMatch, sharedTrip);
     return localMatch || sharedTrip || null;
   }, [joinInput, workspace.trips]);
 
@@ -1242,6 +1547,7 @@ function TripSplitWorkspace() {
           : 'https://tripsplit.app/';
       const payload = encodeTripPayload(targetTrip);
       const params = new URLSearchParams({ join: targetTrip.joinCode });
+      if (targetTrip.syncBlobId) params.set('b', targetTrip.syncBlobId);
       if (payload) params.set('p', payload);
       return `${base}?${params.toString()}`;
     } catch {
@@ -1257,28 +1563,46 @@ function TripSplitWorkspace() {
   };
 
   const handleCopyInviteUrl = async () => {
-    await copyTextSafely(buildInviteUrl(trip));
+    let latestTrip = trip;
+    if (!latestTrip.syncBlobId) {
+      const blobId = await createCloudTripBlob(latestTrip);
+      if (blobId) {
+        latestTrip = { ...latestTrip, syncBlobId: blobId };
+        setWorkspace((prev) => {
+          const next = {
+            ...prev,
+            trips: { ...prev.trips, [latestTrip.id]: latestTrip },
+          };
+          persistWorkspace(next);
+          return next;
+        });
+        setCloudStatus('live');
+      }
+    }
+    await copyTextSafely(buildInviteUrl(latestTrip));
     setCopiedLink(true);
     setTimeout(() => setCopiedLink(false), 1800);
-    showToast('Copied cross-device invite link! Share it on WhatsApp so friends can join from any device.');
+    showToast('Copied live-sync invite link! Anyone who joins will appear automatically on your Admin screen.');
   };
 
   const handleSwitchTrip = (tripId) => {
+    const t = workspace.trips[tripId];
+    if (!t) return;
     setWorkspace((prev) => {
-      const next = { ...prev, activeTripId: tripId };
+      const next = {
+        ...prev,
+        activeTripId: tripId,
+        activeUserId: t.members[0]?.id || 'm1',
+        hasEnteredWorkspace: true,
+      };
       persistWorkspace(next);
       return next;
     });
-    const t = workspace.trips[tripId];
-    if (t) {
-      setActiveUserId(t.members[0]?.id);
-      setExitAuditBanner(null);
-      setHasEnteredWorkspace(true);
-      showToast(`Switched to ${t.name}`);
-    }
+    setExitAuditBanner(null);
+    showToast(`Switched to ${t.name}`);
   };
 
-  const handleCreateTrip = (e) => {
+  const handleCreateTrip = async (e) => {
     e.preventDefault();
     setLandingError('');
     if (!newTripName.trim() || !newTripOrigin.trim() || !newTripDestination.trim()) {
@@ -1302,6 +1626,7 @@ function TripSplitWorkspace() {
     const days = Math.max(1, Math.round((end - start) / 86400000) + 1 || 4);
     const adminId = `m-admin-${Date.now()}`;
     const avObj = AVATAR_PRESETS.find((a) => a.emoji === creatorAvatar) || AVATAR_PRESETS[7];
+    const nowIso = new Date().toISOString();
 
     const members = [
       {
@@ -1316,6 +1641,8 @@ function TripSplitWorkspace() {
         joinDay: 1,
         exitDay: null,
         avatarColor: avObj.bg,
+        joinedAt: nowIso,
+        joinedVia: 'Trip Host',
       },
     ];
 
@@ -1339,6 +1666,8 @@ function TripSplitWorkspace() {
             joinDay: 1,
             exitDay: null,
             avatarColor: av.bg,
+            joinedAt: nowIso,
+            joinedVia: 'Added by Host',
           });
         });
     }
@@ -1349,6 +1678,7 @@ function TripSplitWorkspace() {
     const newId = `trip-${Date.now()}`;
     const created = {
       id: newId,
+      syncBlobId: null,
       mode: members.length === 1 ? 'solo' : 'group',
       name: newTripName.trim(),
       joinCode: code,
@@ -1358,6 +1688,7 @@ function TripSplitWorkspace() {
       endDate: newTripEnd,
       budgetPaise: Math.max(0, Math.round((parseFloat(newTripBudget) || 15000) * 100)),
       status: 'active',
+      updatedAt: Date.now(),
       members,
       stops: [
         { id: `st-1-${Date.now()}`, city: newTripOrigin.trim(), arrivalDay: 1, departureDay: 1, duration: 'Origin', notes: 'Start point.', modeToNext: 'cab' },
@@ -1367,36 +1698,42 @@ function TripSplitWorkspace() {
     };
 
     setWorkspace((prev) => {
-      const next = { activeTripId: newId, trips: { ...prev.trips, [newId]: created } };
+      const next = {
+        activeTripId: newId,
+        activeUserId: adminId,
+        hasEnteredWorkspace: true,
+        trips: { ...prev.trips, [newId]: created },
+      };
       persistWorkspace(next);
       return next;
     });
-    setActiveUserId(adminId);
-    setHasEnteredWorkspace(true);
     setActiveTab('ledger');
     setNewTripName('');
     setNewTripOrigin('');
     setNewTripDestination('');
-    showToast(`Started "${created.name}" (${code}) · Share Invite Link to invite friends!`);
+    showToast(`Started "${created.name}" (${code}) · Syncing live room...`);
+
+    // Create real-time cloud room in background so invited friends sync back automatically
+    const blobId = await createCloudTripBlob(created);
+    if (blobId) {
+      setWorkspace((prev) => {
+        const curr = prev.trips[newId];
+        if (!curr) return prev;
+        const withBlob = { ...curr, syncBlobId: blobId };
+        const next = { ...prev, trips: { ...prev.trips, [newId]: withBlob } };
+        persistWorkspace(next);
+        return next;
+      });
+      setCloudStatus('live');
+      setLastSyncedAt(new Date());
+    }
   };
 
-  const handleJoinTrip = (e) => {
+  const handleJoinTrip = async (e) => {
     e.preventDefault();
     setLandingError('');
-    const { code, sharedTrip } = parseInviteFromRaw(joinInput);
-    const matched =
-      Object.values(workspace.trips).find(
-        (t) =>
-          (sharedTrip && t.id === sharedTrip.id) ||
-          t.joinCode.toUpperCase() === code
-      ) || sharedTrip;
+    const { code, blobId, sharedTrip } = parseInviteFromRaw(joinInput);
 
-    if (!matched) {
-      setLandingError(
-        `No meeting/trip found for "${code || 'empty code'}". Paste the full Invite Link or enter a valid 6-character code.`
-      );
-      return;
-    }
     if (joinAuthMethod === 'gmail' && !isValidGmail(joinGmail)) {
       setLandingError('Please enter a valid @gmail.com address (e.g. name@gmail.com).');
       return;
@@ -1406,68 +1743,117 @@ function TripSplitWorkspace() {
       return;
     }
 
-    const cleanGmail = joinAuthMethod === 'gmail' ? joinGmail.trim().toLowerCase() : '';
-    const cleanPhoneNorm = joinAuthMethod === 'phone' ? normalizePhone(joinPhone) : '';
-    const existing = matched.members.find((m) => {
-      if (cleanGmail && (m.gmail || '').toLowerCase() === cleanGmail) return true;
-      if (cleanPhoneNorm && m.phone && normalizePhone(m.phone) === cleanPhoneNorm) return true;
-      return false;
-    });
-    if (existing) {
+    setIsJoiningRemote(true);
+
+    try {
+      const localMatch = Object.values(workspace.trips).find(
+        (t) =>
+          (sharedTrip && t.id === sharedTrip.id) ||
+          t.joinCode.toUpperCase() === code
+      );
+
+      let baseTrip = localMatch && sharedTrip ? mergeTripStates(localMatch, sharedTrip) : localMatch || sharedTrip;
+      const effectiveBlobId = blobId || baseTrip?.syncBlobId || null;
+
+      // Always pull latest cloud version first so concurrent joins by multiple friends are preserved!
+      if (effectiveBlobId) {
+        const remoteLatest = await fetchCloudTripBlob(effectiveBlobId);
+        if (remoteLatest) {
+          baseTrip = mergeTripStates(baseTrip, { ...remoteLatest, syncBlobId: effectiveBlobId });
+        }
+      }
+
+      if (!baseTrip) {
+        setLandingError(
+          `No meeting/trip found for "${code || 'empty code'}". Paste the full Invite Link or enter a valid 6-character code.`
+        );
+        setIsJoiningRemote(false);
+        return;
+      }
+
+      const cleanGmail = joinAuthMethod === 'gmail' ? joinGmail.trim().toLowerCase() : '';
+      const cleanPhoneNorm = joinAuthMethod === 'phone' ? normalizePhone(joinPhone) : '';
+      const existing = baseTrip.members.find((m) => {
+        if (cleanGmail && (m.gmail || '').toLowerCase() === cleanGmail) return true;
+        if (cleanPhoneNorm && m.phone && normalizePhone(m.phone) === cleanPhoneNorm) return true;
+        return false;
+      });
+
+      if (existing) {
+        setWorkspace((prev) => {
+          const next = {
+            activeTripId: baseTrip.id,
+            activeUserId: existing.id,
+            hasEnteredWorkspace: true,
+            trips: { ...prev.trips, [baseTrip.id]: baseTrip },
+          };
+          persistWorkspace(next);
+          return next;
+        });
+        setActiveTab('ledger');
+        setIsJoiningRemote(false);
+        showToast(`Signed in as ${existing.name} (${existing.tagName})`);
+        return;
+      }
+
+      const d = Math.max(1, Math.min(baseTrip.totalDays, Number(joinDay) || 1));
+      const displayName =
+        joinName.trim() || (cleanGmail ? cleanGmail.split('@')[0] : `Traveller ${cleanPhoneNorm.slice(-4)}`);
+      const av = AVATAR_PRESETS.find((a) => a.emoji === joinAvatar) || AVATAR_PRESETS[0];
+      const newMem = {
+        id: `m-join-${Date.now()}-${Math.floor(Math.random() * 1000)}`,
+        name: displayName,
+        gmail: cleanGmail,
+        phone: cleanPhoneNorm ? formatPhoneNice(joinPhone) : '',
+        authMethod: joinAuthMethod,
+        tagName: normalizeTagName(joinTag, displayName),
+        avatarEmoji: av.emoji,
+        role: 'member',
+        joinDay: d,
+        exitDay: null,
+        avatarColor: av.bg,
+        joinedAt: new Date().toISOString(),
+        joinedVia: blobId || sharedTrip ? 'Invite Link' : 'Join Code',
+      };
+
+      const nextTrip = {
+        ...baseTrip,
+        syncBlobId: effectiveBlobId,
+        mode: 'group',
+        updatedAt: Date.now(),
+        members: [...baseTrip.members, newMem],
+      };
+
+      // Push updated member roster back to the shared cloud room so Admin sees it immediately!
+      if (effectiveBlobId) {
+        const synced = await updateCloudTripBlob(effectiveBlobId, nextTrip);
+        if (synced) {
+          setCloudStatus('live');
+          setLastSyncedAt(new Date());
+        }
+      }
+
       setWorkspace((prev) => {
         const next = {
-          activeTripId: matched.id,
-          trips: { ...prev.trips, [matched.id]: matched },
+          activeTripId: nextTrip.id,
+          activeUserId: newMem.id,
+          hasEnteredWorkspace: true,
+          trips: { ...prev.trips, [nextTrip.id]: nextTrip },
         };
         persistWorkspace(next);
         return next;
       });
-      setActiveUserId(existing.id);
-      setHasEnteredWorkspace(true);
       setActiveTab('ledger');
-      showToast(`Signed in as ${existing.name} (${existing.tagName})`);
-      return;
+      setLandingError('');
+      setJoinInput('');
+      setJoinName('');
+      setJoinGmail('');
+      setJoinPhone('');
+      setJoinTag('');
+      showToast(`Joined "${nextTrip.name}" as ${newMem.tagName} · Synced with Host!`);
+    } finally {
+      setIsJoiningRemote(false);
     }
-
-    const d = Math.max(1, Math.min(matched.totalDays, Number(joinDay) || 1));
-    const displayName =
-      joinName.trim() || (cleanGmail ? cleanGmail.split('@')[0] : `Traveller ${cleanPhoneNorm.slice(-4)}`);
-    const av = AVATAR_PRESETS.find((a) => a.emoji === joinAvatar) || AVATAR_PRESETS[0];
-    const newMem = {
-      id: `m-join-${Date.now()}`,
-      name: displayName,
-      gmail: cleanGmail,
-      phone: cleanPhoneNorm ? formatPhoneNice(joinPhone) : '',
-      authMethod: joinAuthMethod,
-      tagName: normalizeTagName(joinTag, displayName),
-      avatarEmoji: av.emoji,
-      role: 'member',
-      joinDay: d,
-      exitDay: null,
-      avatarColor: av.bg,
-    };
-
-    setWorkspace((prev) => {
-      const baseTrip = prev.trips[matched.id] || matched;
-      const nextTrip = {
-        ...baseTrip,
-        mode: 'group',
-        members: [...baseTrip.members, newMem],
-      };
-      const next = { activeTripId: baseTrip.id, trips: { ...prev.trips, [baseTrip.id]: nextTrip } };
-      persistWorkspace(next);
-      return next;
-    });
-    setActiveUserId(newMem.id);
-    setHasEnteredWorkspace(true);
-    setActiveTab('ledger');
-    setLandingError('');
-    setJoinInput('');
-    setJoinName('');
-    setJoinGmail('');
-    setJoinPhone('');
-    setJoinTag('');
-    showToast(`Joined "${matched.name}" as ${newMem.tagName}`);
   };
 
   // Live Geolocation Request for Google Maps Nearby Explorer
@@ -1772,12 +2158,18 @@ function TripSplitWorkspace() {
           return;
         }
         setWorkspace((prev) => {
-          const next = { activeTripId: parsed.id, trips: { ...prev.trips, [parsed.id]: parsed } };
+          const existing = prev.trips[parsed.id];
+          const merged = existing ? mergeTripStates(existing, parsed) : parsed;
+          const next = {
+            activeTripId: merged.id,
+            activeUserId: merged.members[0]?.id || 'm1',
+            hasEnteredWorkspace: true,
+            trips: { ...prev.trips, [merged.id]: merged },
+          };
           persistWorkspace(next);
           return next;
         });
-        setHasEnteredWorkspace(true);
-        showToast(`Imported "${parsed.name}"`);
+        showToast(`Imported & merged "${parsed.name}"`);
       } catch {
         showToast('Failed to parse JSON.');
       }
@@ -1790,11 +2182,10 @@ function TripSplitWorkspace() {
     localStorage.removeItem(STORAGE_KEY);
     setWorkspace(INITIAL_WORKSPACE);
     persistWorkspace(INITIAL_WORKSPACE);
-    setActiveUserId('m1');
     setExitAuditBanner(null);
     setFilterDay('all');
     setFilterCategory('all');
-    showToast('Workspace reset to initial state');
+    showToast('Workspace reset to default');
   };
 
   const budgetPct = trip.budgetPaise > 0 ? Math.min(100, Math.round((financials.totalTripPaise / trip.budgetPaise) * 100)) : 0;
@@ -1819,10 +2210,12 @@ function TripSplitWorkspace() {
   )}`;
 
   // ============================================================================
-  // LANDING SCREEN: TWO CLEAR CHOICES — START MEETING/TRIP OR JOIN MEETING/TRIP
+  // LANDING SCREEN: START MEETING/TRIP, JOIN MEETING/TRIP & SAVED GROUPS
   // ============================================================================
 
   if (!hasEnteredWorkspace) {
+    const allSavedTrips = Object.values(workspace.trips);
+
     return (
       <div className="min-h-screen bg-[#F8FAFC] text-slate-900 antialiased flex flex-col">
         {toast && (
@@ -1850,19 +2243,19 @@ function TripSplitWorkspace() {
             </div>
 
             <button
-              onClick={() => setHasEnteredWorkspace(true)}
-              className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 text-xs font-semibold transition-colors"
+              onClick={() => setEnteredWorkspace(true)}
+              className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-indigo-50 hover:bg-indigo-100 text-indigo-700 border border-indigo-200 text-xs font-semibold transition-colors"
             >
-              <span>Open Active Workspace</span>
+              <span>Resume "{trip.name}"</span>
               <ArrowRight className="w-3.5 h-3.5" />
             </button>
           </div>
         </header>
 
-        {/* Centered Two-Option Gateway */}
-        <main className="flex-1 flex items-center justify-center px-4 py-10">
+        {/* Centered Two-Option Gateway + Stored Groups Directory */}
+        <main className="flex-1 flex items-center justify-center px-4 py-8">
           <div className="max-w-2xl w-full space-y-6">
-            <div className="text-center space-y-2">
+            <div className="text-center space-y-1.5">
               <h1 className="text-2xl sm:text-3xl font-bold tracking-tight text-slate-900">
                 Welcome to TripSplit
               </h1>
@@ -1899,7 +2292,7 @@ function TripSplitWorkspace() {
                     Start Meeting / Trip
                   </div>
                   <p className="text-xs text-slate-500 mt-1 leading-relaxed">
-                    Create a new itinerary, set a budget cap, and share an invite link with your group.
+                    Create a new itinerary, set a budget cap, and share a live-sync invite link with your group.
                   </p>
                 </div>
               </button>
@@ -2172,7 +2565,7 @@ function TripSplitWorkspace() {
                     {previewMatchedTrip && (
                       <div className="px-3.5 py-2.5 rounded-xl bg-emerald-50 border border-emerald-200 text-xs text-emerald-800 flex items-center justify-between gap-2">
                         <span className="font-semibold truncate">
-                          ✓ Ready to join: <strong>{previewMatchedTrip.name}</strong>
+                          ✓ Ready to join: <strong>{previewMatchedTrip.name}</strong> ({previewMatchedTrip.members.length} members)
                         </span>
                         <span className="text-[11px] font-mono bg-white px-2 py-0.5 rounded border border-emerald-200 shrink-0">
                           {previewMatchedTrip.joinCode} · {previewMatchedTrip.totalDays}D
@@ -2271,13 +2664,62 @@ function TripSplitWorkspace() {
 
                   <button
                     type="submit"
-                    className="w-full py-3 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-bold shadow-xs transition-colors"
+                    disabled={isJoiningRemote}
+                    className="w-full py-3 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-bold shadow-xs transition-colors disabled:opacity-60"
                   >
-                    Join Meeting / Trip →
+                    {isJoiningRemote ? 'Syncing & Joining Group...' : 'Join Meeting / Trip →'}
                   </button>
                 </form>
               )}
             </div>
+
+            {/* Saved Groups & Trips Directory (Shows who joined which group!) */}
+            {allSavedTrips.length > 0 && (
+              <div className="bg-white rounded-2xl border border-slate-200/90 p-5 shadow-2xs space-y-3">
+                <div className="flex items-center justify-between">
+                  <h3 className="text-xs font-bold uppercase tracking-wider text-slate-500 flex items-center gap-1.5">
+                    <Users className="w-3.5 h-3.5 text-indigo-600" />
+                    Your Stored Groups & Trips ({allSavedTrips.length})
+                  </h3>
+                  <span className="text-[11px] text-slate-400">Click any group to open</span>
+                </div>
+                <div className="space-y-2">
+                  {allSavedTrips.map((g) => (
+                    <button
+                      key={g.id}
+                      type="button"
+                      onClick={() => handleSwitchTrip(g.id)}
+                      className="w-full text-left p-3.5 rounded-xl bg-slate-50 hover:bg-indigo-50/60 border border-slate-200/80 hover:border-indigo-300 transition-all flex items-center justify-between gap-3"
+                    >
+                      <div className="min-w-0 space-y-1">
+                        <div className="flex items-center gap-2 flex-wrap">
+                          <span className="font-bold text-xs sm:text-sm text-slate-900 truncate">
+                            {g.name}
+                          </span>
+                          <code className="text-[11px] font-mono font-bold text-indigo-700 bg-indigo-50 px-2 py-0.5 rounded border border-indigo-200/80">
+                            {g.joinCode}
+                          </code>
+                          {g.syncBlobId && (
+                            <span className="text-[10px] font-semibold text-emerald-700 bg-emerald-50 px-2 py-0.5 rounded-full border border-emerald-200">
+                              ● Live Sync
+                            </span>
+                          )}
+                        </div>
+                        <div className="text-[11px] text-slate-500 flex items-center gap-1.5 flex-wrap">
+                          <span className="font-semibold text-slate-700">{g.members.length} Joined:</span>
+                          {g.members.map((m) => (
+                            <span key={m.id} className="inline-flex items-center gap-1 bg-white px-2 py-0.5 rounded border border-slate-200/80 text-[10px]">
+                              {m.avatarEmoji} {m.name.split(' ')[0]} ({m.role === 'admin' ? 'Host' : `D${m.joinDay}+`})
+                            </span>
+                          ))}
+                        </div>
+                      </div>
+                      <ArrowRight className="w-4 h-4 text-slate-400 shrink-0" />
+                    </button>
+                  ))}
+                </div>
+              </div>
+            )}
           </div>
         </main>
       </div>
@@ -2308,9 +2750,9 @@ function TripSplitWorkspace() {
             <button
               onClick={() => {
                 setLandingError('');
-                setHasEnteredWorkspace(false);
+                setEnteredWorkspace(false);
               }}
-              title="Back to Start / Join Screen"
+              title="Back to Start / Join / All Groups"
               className="inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-lg bg-slate-100 hover:bg-slate-200 text-slate-700 text-xs font-semibold transition-colors shrink-0"
             >
               <HomeIcon className="w-3.5 h-3.5" />
@@ -2333,7 +2775,7 @@ function TripSplitWorkspace() {
             >
               {Object.values(workspace.trips).map((t) => (
                 <option key={t.id} value={t.id}>
-                  {t.mode === 'solo' && t.members.length === 1 ? '🧭 Solo · ' : '👥 Group · '}
+                  {t.mode === 'solo' && t.members.length === 1 ? '🧭 Solo · ' : `👥 (${t.members.length}) · `}
                   {t.name}
                 </option>
               ))}
@@ -2343,7 +2785,7 @@ function TripSplitWorkspace() {
               onClick={() => {
                 setLandingError('');
                 setLandingChoice('start');
-                setHasEnteredWorkspace(false);
+                setEnteredWorkspace(false);
               }}
               className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-indigo-600 hover:bg-indigo-700 text-white text-xs font-semibold shadow-2xs transition-colors shrink-0"
             >
@@ -2352,13 +2794,24 @@ function TripSplitWorkspace() {
             </button>
           </div>
 
-          {/* Right: Role Switcher + Trip Status + Docs + Reset */}
+          {/* Right: Live Cloud Sync + Role Switcher + Trip Status + Docs + Reset */}
           <div className="flex items-center gap-2 shrink-0">
+            {trip.syncBlobId && (
+              <button
+                onClick={() => syncActiveTripWithCloud(true)}
+                title={lastSyncedAt ? `Last synced at ${lastSyncedAt.toLocaleTimeString()}` : 'Sync live members now'}
+                className="hidden sm:inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-lg bg-emerald-50 hover:bg-emerald-100 text-emerald-700 border border-emerald-200 text-[11px] font-semibold transition-colors"
+              >
+                <Cloud className={`w-3.5 h-3.5 ${cloudStatus === 'syncing' ? 'animate-pulse' : ''}`} />
+                <span>{cloudStatus === 'syncing' ? 'Syncing...' : 'Live Sync'}</span>
+              </button>
+            )}
+
             <div className="flex items-center gap-1.5 bg-slate-100/80 px-2.5 py-1.5 rounded-lg border border-slate-200/80">
               <Eye className="w-3.5 h-3.5 text-slate-400" />
               <select
                 value={activeUserId}
-                onChange={(e) => setActiveUserId(e.target.value)}
+                onChange={(e) => setSelectedUserId(e.target.value)}
                 aria-label="Viewing As"
                 className="bg-transparent text-xs font-semibold text-slate-800 focus:outline-none cursor-pointer max-w-[140px] truncate"
               >
@@ -2443,7 +2896,7 @@ function TripSplitWorkspace() {
                 </span>
                 {syncPulse && (
                   <span className="text-[11px] font-semibold text-emerald-600 bg-emerald-50 px-2 py-0.5 rounded-full animate-pulse">
-                    Synced
+                    New Member Synced!
                   </span>
                 )}
               </div>
@@ -2536,7 +2989,7 @@ function TripSplitWorkspace() {
 
               <button
                 onClick={handleCopyInviteUrl}
-                title="Copies a self-contained invite link that works on any friend's phone or laptop"
+                title="Copies a live-sync invite link that works on any friend's phone or laptop"
                 className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-xs font-semibold text-white shadow-2xs transition-colors"
               >
                 {copiedLink ? <Check className="w-3.5 h-3.5 text-emerald-300" /> : <Link2 className="w-3.5 h-3.5" />}
@@ -2575,7 +3028,7 @@ function TripSplitWorkspace() {
           {/* Crisp Horizontal Live Net Balance Bar */}
           <div className="px-5 sm:px-6 py-3.5 bg-slate-50/70 border-t border-slate-200/70 flex items-center gap-3 overflow-x-auto">
             <span className="text-[11px] font-bold uppercase tracking-wider text-slate-400 shrink-0">
-              Live Balances
+              Live Balances ({trip.members.length})
             </span>
             <div className="flex items-center gap-2.5">
               {trip.members.map((m) => {
@@ -2660,13 +3113,13 @@ function TripSplitWorkspace() {
         )}
 
         {/* ================================================================== */}
-        {/* CLEAN 4-TAB WORKSPACE NAVIGATION (NO TEST CASE TAB)                */}
+        {/* CLEAN 4-TAB WORKSPACE NAVIGATION                                   */}
         {/* ================================================================== */}
         <nav className="flex items-center gap-1.5 bg-slate-200/60 p-1 rounded-2xl overflow-x-auto w-full sm:w-fit">
           {[
             { id: 'ledger', label: 'Overview & Ledger', icon: Receipt, badge: trip.expenses.length },
             { id: 'route', label: 'Route & Maps', icon: MapPin, badge: trip.stops.length },
-            { id: 'members', label: 'Members & Lifecycle', icon: Users, badge: trip.members.length },
+            { id: 'members', label: 'Members & Join Log', icon: Users, badge: trip.members.length },
             { id: 'analytics', label: 'Analytics & Settle', icon: PieChart },
           ].map((t) => {
             const Icon = t.icon;
@@ -3391,7 +3844,7 @@ function TripSplitWorkspace() {
         })()}
 
         {/* ================================================================== */}
-        {/* TAB 3: MEMBERS & MID-TRIP LIFECYCLE                                */}
+        {/* TAB 3: MEMBERS, LIVE JOIN ROSTER & LIFECYCLE                       */}
         {/* ================================================================== */}
         {activeTab === 'members' && (
           <section className="grid grid-cols-1 lg:grid-cols-3 gap-6">
@@ -3401,26 +3854,23 @@ function TripSplitWorkspace() {
                 <div className="min-w-0 space-y-1">
                   <div className="text-xs font-bold text-slate-900 flex items-center gap-1.5 flex-wrap">
                     <Link2 className="w-4 h-4 text-indigo-600" />
-                    <span>Cross-Device Invite Link</span>
+                    <span>Live-Sync Invite Link ({trip.joinCode})</span>
                     <span className="text-[10px] font-semibold px-2 py-0.5 rounded-full bg-emerald-50 text-emerald-700 border border-emerald-200">
-                      Opens directly on Join Meeting / Trip
+                      Auto-syncs joined members to Admin
                     </span>
                   </div>
-                  <button
-                    type="button"
-                    onClick={() => {
-                      setLandingError('');
-                      setJoinInput(buildInviteUrl(trip));
-                      setLandingChoice('join');
-                      setHasEnteredWorkspace(false);
-                    }}
-                    title="Preview how friends see this invite link"
-                    className="w-full text-left text-[11px] font-mono text-indigo-700 hover:text-indigo-900 underline bg-indigo-50/50 hover:bg-indigo-50 px-2.5 py-1.5 rounded-lg border border-indigo-200/80 truncate transition-colors"
-                  >
+                  <div className="w-full text-left text-[11px] font-mono text-indigo-700 bg-indigo-50/50 px-2.5 py-1.5 rounded-lg border border-indigo-200/80 truncate">
                     {buildInviteUrl(trip)}
-                  </button>
+                  </div>
                 </div>
-                <div className="flex items-center gap-2 shrink-0">
+                <div className="flex items-center gap-2 shrink-0 flex-wrap">
+                  <button
+                    onClick={() => syncActiveTripWithCloud(true)}
+                    className="inline-flex items-center gap-1.5 px-3 py-2 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 text-xs font-semibold"
+                  >
+                    <RefreshCw className={`w-3.5 h-3.5 ${cloudStatus === 'syncing' ? 'animate-spin' : ''}`} />
+                    <span>Sync Now</span>
+                  </button>
                   <button
                     onClick={handleCopyInviteUrl}
                     className="px-3 py-2 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white text-xs font-semibold"
@@ -3436,6 +3886,18 @@ function TripSplitWorkspace() {
                     WhatsApp
                   </a>
                 </div>
+              </div>
+
+              {/* Group Join History & Roster Header */}
+              <div className="flex items-center justify-between px-1">
+                <h3 className="text-sm font-bold text-slate-900">
+                  Joined Members for "{trip.name}" ({trip.members.length})
+                </h3>
+                {lastSyncedAt && (
+                  <span className="text-[11px] text-slate-400 flex items-center gap-1">
+                    <Clock className="w-3 h-3" /> Synced {lastSyncedAt.toLocaleTimeString()}
+                  </span>
+                )}
               </div>
 
               {/* Member Cards */}
@@ -3462,6 +3924,9 @@ function TripSplitWorkspace() {
                             <span className="text-[10px] font-semibold uppercase px-2 py-0.5 rounded-full bg-slate-100 text-slate-600">
                               {m.role}
                             </span>
+                            <span className="text-[10px] font-semibold px-2 py-0.5 rounded-full bg-emerald-50 text-emerald-700 border border-emerald-200">
+                              {m.joinedVia || 'Joined'} · {formatJoinedTime(m.joinedAt)}
+                            </span>
                             {m.joinDay > 1 && (
                               <span className="text-[10px] font-semibold px-2 py-0.5 rounded-full bg-amber-50 text-amber-700 border border-amber-200">
                                 Joined Day {m.joinDay}
@@ -3485,7 +3950,7 @@ function TripSplitWorkspace() {
                             )}
                             <span>·</span>
                             <span>
-                              Active Day {m.joinDay} → Day {hasLeft ? m.exitDay : trip.totalDays}
+                              Group: <strong>{trip.joinCode}</strong> · Active Day {m.joinDay} → Day {hasLeft ? m.exitDay : trip.totalDays}
                             </span>
                           </div>
                         </div>
@@ -3572,6 +4037,8 @@ function TripSplitWorkspace() {
                     joinDay: d,
                     exitDay: null,
                     avatarColor: av.bg,
+                    joinedAt: new Date().toISOString(),
+                    joinedVia: 'Added Manually',
                   };
                   updateTrip((p) => ({
                     ...p,
