@@ -42,16 +42,17 @@ const Edit3 = makeIcon(<><path d="M12 20h9" /><path d="M16.5 3.5a2.121 2.121 0 0
 const ExternalLink = makeIcon(<><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6" /><polyline points="15 3 21 3 21 9" /><line x1="10" y1="14" x2="21" y2="3" /></>);
 const Eye = makeIcon(<><path d="M2 12s3-7 10-7 10 7 10 7-3 7-10 7-10-7-10-7Z" /><circle cx="12" cy="12" r="3" /></>);
 const Footprints = makeIcon(<><path d="M4 16v-2.38C4 11.5 2.97 10.5 3 8c.03-2.72 1.49-6 4.5-6C9.37 2 10 3.8 10 5.5c0 3.11-2 5.66-2 8.68V16a2 2 0 1 1-4 0Z" /><path d="M20 20v-2.38c0-2.12 1.03-3.12 1-5.62-.03-2.72-1.49-6-4.5-6C14.63 6 14 7.8 14 9.5c0 3.11 2 5.66 2 8.68V20a2 2 0 1 0 4 0Z" /></>);
+const HomeIcon = makeIcon(<><path d="m3 9 9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z" /><polyline points="9 22 9 12 15 12 15 22" /></>);
 const Link2 = makeIcon(<><path d="M9 17H7A5 5 0 0 1 7 7h2" /><path d="M15 7h2a5 5 0 1 1 0 10h-2" /><line x1="8" y1="12" x2="16" y2="12" /></>);
 const LocateFixed = makeIcon(<><line x1="2" y1="12" x2="5" y2="12" /><line x1="19" y1="12" x2="22" y2="12" /><line x1="12" y1="2" x2="12" y2="5" /><line x1="12" y1="19" x2="12" y2="22" /><circle cx="12" cy="12" r="7" /><circle cx="12" cy="12" r="3" /></>);
 const Lock = makeIcon(<><rect x="3" y="11" width="18" height="11" rx="2" ry="2" /><path d="M7 11V7a5 5 0 0 1 10 0v4" /></>);
+const LogIn = makeIcon(<><path d="M15 3h4a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2h-4" /><polyline points="10 17 15 12 10 7" /><line x1="15" y1="12" x2="3" y2="12" /></>);
 const Mail = makeIcon(<><rect x="2" y="4" width="20" height="16" rx="2" /><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7" /></>);
 const MapIcon = makeIcon(<><polygon points="3 6 9 3 15 6 21 3 21 18 15 21 9 18 3 21" /><line x1="9" y1="3" x2="9" y2="18" /><line x1="15" y1="6" x2="15" y2="21" /></>);
 const MapPin = makeIcon(<><path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z" /><circle cx="12" cy="10" r="3" /></>);
 const Phone = makeIcon(<path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z" />);
 const PieChart = makeIcon(<><path d="M21.21 15.89A10 10 0 1 1 8 2.83" /><path d="M22 12A10 10 0 0 0 12 2v10z" /></>);
 const Plane = makeIcon(<path d="M17.8 19.2 16 11l3.5-3.5C21 6 21.5 4 21 3c-1-.5-3 0-4.5 1.5L13 8 4.8 6.2c-.5-.1-.9.1-1.1.5l-.3.5c-.2.5-.1 1 .3 1.3L9 12l-2 3H4l-1 1 3 2 2 3 1-1v-3l3-2 3.5 5.3c.3.4.8.5 1.3.3l.5-.2c.4-.3.6-.7.5-1.2z" />);
-const Play = makeIcon(<polygon points="5 3 19 12 5 21 5 3" />);
 const Plus = makeIcon(<><line x1="12" y1="5" x2="12" y2="19" /><line x1="5" y1="12" x2="19" y2="12" /></>);
 const Receipt = makeIcon(<><path d="M4 2v20l2-1 2 1 2-1 2 1 2-1 2 1 2-1 2 1V2l-2 1-2-1-2 1-2-1-2 1-2-1-2 1Z" /><path d="M16 8h-6a2 2 0 1 0 0 4h4a2 2 0 1 1 0 4H8" /><path d="M12 17.5v-11" /></>);
 const RefreshCw = makeIcon(<><path d="M3 12a9 9 0 0 1 9-9 9.75 9.75 0 0 1 6.74 2.74L21 8" /><path d="M21 3v5h-5" /><path d="M21 12a9 9 0 0 1-9 9 9.75 9.75 0 0 1-6.74-2.74L3 16" /><path d="M8 16H3v5" /></>);
@@ -59,6 +60,7 @@ const RotateCcw = makeIcon(<><path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2
 const Share2 = makeIcon(<><circle cx="18" cy="5" r="3" /><circle cx="6" cy="12" r="3" /><circle cx="18" cy="19" r="3" /><line x1="8.59" y1="13.51" x2="15.42" y2="17.49" /><line x1="15.41" y1="6.51" x2="8.59" y2="10.49" /></>);
 const ShoppingBag = makeIcon(<><path d="M6 2 3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4Z" /><line x1="3" y1="6" x2="21" y2="6" /><path d="M16 10a4 4 0 0 1-8 0" /></>);
 const SlidersHorizontal = makeIcon(<><line x1="21" y1="4" x2="14" y2="4" /><line x1="10" y1="4" x2="3" y2="4" /><line x1="21" y1="12" x2="12" y2="12" /><line x1="8" y1="12" x2="3" y2="12" /><line x1="21" y1="20" x2="16" y2="20" /><line x1="12" y1="20" x2="3" y2="20" /><line x1="14" y1="2" x2="14" y2="6" /><line x1="8" y1="10" x2="8" y2="14" /><line x1="16" y1="18" x2="16" y2="22" /></>);
+const Sparkles = makeIcon(<><path d="m12 3-1.912 5.813a2 2 0 0 1-1.275 1.275L3 12l5.813 1.912a2 2 0 0 1 1.275 1.275L12 21l1.912-5.813a2 2 0 0 1 1.275-1.275L21 12l-5.813-1.912a2 2 0 0 1-1.275-1.275L12 3Z" /></>);
 const Tag = makeIcon(<><path d="M12 2H2v10l9.29 9.29c.94.94 2.48.94 3.42 0l6.58-6.58c.94-.94.94-2.48 0-3.42L12 2Z" /><path d="M7 7h.01" /></>);
 const Ticket = makeIcon(<><path d="M2 9a3 3 0 0 1 0 6v2a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2v-2a3 3 0 0 1 0-6V7a2 2 0 0 0-2-2H4a2 2 0 0 0-2 2Z" /><path d="M13 5v2" /><path d="M13 17v2" /><path d="M13 11v2" /></>);
 const Train = makeIcon(<><rect x="4" y="3" width="16" height="16" rx="2" /><path d="M4 11h16" /><path d="M12 3v8" /><path d="m8 19-2 3" /><path d="m18 22-2-3" /><path d="M8 15h.01" /><path d="M16 15h.01" /></>);
@@ -71,7 +73,6 @@ const Users = makeIcon(<><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2" /><
 const Utensils = makeIcon(<><path d="M3 2v7c0 1.1.9 2 2 2h4a2 2 0 0 0 2-2V2" /><path d="M7 2v20" /><path d="M21 15V2v0a5 5 0 0 0-5 5v6c0 1.1.9 2 2 2h3Zm0 0v7" /></>);
 const Wallet = makeIcon(<><path d="M21 12V7H5a2 2 0 0 1 0-4h14v4" /><path d="M3 5v14a2 2 0 0 0 2 2h16v-5" /><path d="M18 12a2 2 0 0 0 0 4h4v-4Z" /></>);
 const X = makeIcon(<><line x1="18" y1="6" x2="6" y2="18" /><line x1="6" y1="6" x2="18" y2="18" /></>);
-const Zap = makeIcon(<polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2" />);
 
 // ============================================================================
 // CONSTANTS & DETERMINISTIC HELPERS
@@ -118,7 +119,6 @@ const CITY_GUIDES = {
       { name: 'Old Delhi Heritage Rickshaw & Food Walk', duration: '3 hrs', pricePerPerson: 850 },
       { name: 'Red Fort Sound & Light Show', duration: '1.5 hrs', pricePerPerson: 150 },
     ],
-    food: ['Paranthe Wali Gali', 'Chole Bhature', 'Butter Chicken'],
   },
   jaipur: {
     travelEstimate: '~4.5 hrs (280 km from Delhi via Shatabdi / Vande Bharat)',
@@ -132,7 +132,6 @@ const CITY_GUIDES = {
       { name: 'Chokhi Dhani Cultural Village & Royal Thali', duration: '4 hrs', pricePerPerson: 800 },
       { name: 'Hot Air Balloon Sunrise Flight', duration: '1 hr', pricePerPerson: 12000 },
     ],
-    food: ['Pyaaz Kachori (Rawat)', 'Dal Baati Churma', 'Ghewar'],
   },
   ajmer: {
     travelEstimate: '~2 hrs (135 km from Jaipur via NH48 Cab)',
@@ -145,7 +144,6 @@ const CITY_GUIDES = {
       { name: 'Ana Sagar Lake Boating', duration: '45 mins', pricePerPerson: 250 },
       { name: 'Taragarh Hill Fort Sunset Trek', duration: '2 hrs', pricePerPerson: 300 },
     ],
-    food: ['Kadhi Kachori', 'Sohan Halwa', 'Makhaniya Lassi'],
   },
   pushkar: {
     travelEstimate: '~35 mins (15 km from Ajmer across Nag Pahar)',
@@ -159,7 +157,6 @@ const CITY_GUIDES = {
       { name: 'Savitri Temple Cable Car Ropeway', duration: '30 mins', pricePerPerson: 170 },
       { name: 'ATV Quad Biking in Sand Dunes', duration: '45 mins', pricePerPerson: 900 },
     ],
-    food: ['Malpua', 'Falafel Wraps', 'Rose Sharbat'],
   },
   udaipur: {
     travelEstimate: '~5.5 hrs (275 km from Pushkar via Volvo Bus)',
@@ -173,7 +170,6 @@ const CITY_GUIDES = {
       { name: 'Karni Mata Ropeway Cable Car', duration: '45 mins', pricePerPerson: 160 },
       { name: 'Bagore Ki Haveli Folk Dance Show', duration: '1 hr', pricePerPerson: 150 },
     ],
-    food: ['Laal Maas', 'Mirchi Bada', 'Sunset Rooftop Thali'],
   },
   bengaluru: {
     travelEstimate: 'Origin Hub • Highway Gateway',
@@ -186,7 +182,6 @@ const CITY_GUIDES = {
       { name: 'Nandi Hills Sunrise Cycling Ride', duration: '4 hrs', pricePerPerson: 650 },
       { name: 'VV Puram Food Street Tasting', duration: '2 hrs', pricePerPerson: 500 },
     ],
-    food: ['Benne Masala Dosa', 'Filter Kaapi', 'Bisi Bele Bath'],
   },
   madikeri: {
     travelEstimate: '~5.5 hrs (255 km scenic drive from Bengaluru)',
@@ -199,7 +194,6 @@ const CITY_GUIDES = {
       { name: 'Guided Arabica Coffee Plantation Walk', duration: '1.5 hrs', pricePerPerson: 300 },
       { name: 'Dubare River Rafting & Elephant Camp', duration: '3 hrs', pricePerPerson: 850 },
     ],
-    food: ['Pandi Curry & Akki Roti', 'Coorg Filter Coffee', 'Bamboo Shoot Fry'],
   },
   virajpet: {
     travelEstimate: '~50 mins (32 km estate ride from Madikeri)',
@@ -211,7 +205,6 @@ const CITY_GUIDES = {
       { name: 'Tadiandamol Peak Guided Trek', duration: '5 hrs', pricePerPerson: 600 },
       { name: 'Coorg Off-Road 4x4 Jeep Safari', duration: '2 hrs', pricePerPerson: 950 },
     ],
-    food: ['Noolputtu & Curry', 'Kadambuttu', 'Homemade Coorg Wine'],
   },
 };
 
@@ -229,11 +222,9 @@ const getStopLocalGuide = (cityName) => {
       { name: `${clean} Guided Walking & Food Tour`, duration: '2.5 hrs', pricePerPerson: 600 },
       { name: 'Local Sightseeing Excursion', duration: '2 hrs', pricePerPerson: 750 },
     ],
-    food: ['Regional Thali', 'Street Chaat', 'Local Chai / Coffee'],
   };
 };
 
-// Live Location Nearby Categories & Coordinates Lookup
 const NEARBY_CATEGORIES = [
   { id: 'attractions', label: 'Top Places', query: 'tourist attractions' },
   { id: 'activities', label: 'Activities', query: 'things to do outdoor activities' },
@@ -288,6 +279,105 @@ const getLiveNearbyRecommendations = (lat, lng) => {
   };
 };
 
+// ============================================================================
+// SELF-CONTAINED CROSS-DEVICE INVITE URL PAYLOAD CODEC
+// ============================================================================
+
+const encodeTripPayload = (trip) => {
+  try {
+    const compact = {
+      id: trip.id,
+      mode: trip.mode,
+      name: trip.name,
+      joinCode: trip.joinCode,
+      currency: trip.currency,
+      totalDays: trip.totalDays,
+      startDate: trip.startDate,
+      endDate: trip.endDate,
+      budgetPaise: trip.budgetPaise,
+      status: trip.status,
+      members: trip.members,
+      stops: trip.stops,
+      expenses: (trip.expenses || []).map((e) => ({
+        id: e.id,
+        title: e.title,
+        amountPaise: e.amountPaise,
+        category: e.category,
+        day: e.day,
+        paidBy: e.paidBy,
+        isFixedCost: e.isFixedCost,
+        splitType: e.splitType,
+        sharesPaise: e.sharesPaise,
+      })),
+    };
+    const json = JSON.stringify(compact);
+    const utf8Bytes = new TextEncoder().encode(json);
+    let binary = '';
+    for (let i = 0; i < utf8Bytes.length; i++) {
+      binary += String.fromCharCode(utf8Bytes[i]);
+    }
+    return btoa(binary).replace(/\+/g, '-').replace(/\//g, '_').replace(/=+$/, '');
+  } catch {
+    return '';
+  }
+};
+
+const decodeTripPayload = (encoded) => {
+  try {
+    if (!encoded) return null;
+    let b64 = encoded.trim().replace(/-/g, '+').replace(/_/g, '/');
+    while (b64.length % 4) b64 += '=';
+    const binary = atob(b64);
+    const bytes = new Uint8Array(binary.length);
+    for (let i = 0; i < binary.length; i++) {
+      bytes[i] = binary.charCodeAt(i);
+    }
+    const json = new TextDecoder().decode(bytes);
+    const parsed = JSON.parse(json);
+    if (!parsed || !parsed.joinCode || !Array.isArray(parsed.members)) return null;
+    return {
+      ...parsed,
+      id: parsed.id || `trip-shared-${parsed.joinCode}`,
+      expenses: Array.isArray(parsed.expenses) ? parsed.expenses : [],
+      stops: Array.isArray(parsed.stops) ? parsed.stops : [],
+    };
+  } catch {
+    return null;
+  }
+};
+
+const parseInviteFromRaw = (raw) => {
+  const trimmed = (raw || '').trim();
+  if (!trimmed) return { code: '', sharedTrip: null };
+
+  try {
+    if (trimmed.includes('://') || trimmed.includes('?') || trimmed.includes('join=')) {
+      const normalizedUrl = trimmed.startsWith('http')
+        ? trimmed
+        : `https://tripsplit.app/${trimmed.replace(/^[/?]+/, '?')}`;
+      const u = new URL(normalizedUrl);
+      const code = (u.searchParams.get('join') || '').trim().toUpperCase();
+      const p = u.searchParams.get('p') || '';
+      const sharedTrip = decodeTripPayload(p);
+      return {
+        code: code || (sharedTrip?.joinCode || '').toUpperCase(),
+        sharedTrip,
+      };
+    }
+  } catch {
+    // Fallback regex
+  }
+
+  const joinMatch = trimmed.match(/[?&]join=([a-zA-Z0-9_-]+)/i);
+  const payloadMatch = trimmed.match(/[?&]p=([a-zA-Z0-9_-]+)/i);
+  const sharedTrip = payloadMatch ? decodeTripPayload(payloadMatch[1]) : null;
+  const code = joinMatch
+    ? joinMatch[1].toUpperCase()
+    : sharedTrip?.joinCode?.toUpperCase() || trimmed.toUpperCase();
+
+  return { code, sharedTrip };
+};
+
 const isValidGmail = (email) => /^[a-zA-Z0-9._%+-]+@gmail\.com$/i.test((email || '').trim());
 
 const normalizePhone = (raw) => (raw || '').replace(/\D/g, '');
@@ -333,7 +423,6 @@ const formatTripDayDate = (startDateStr, dayNum) => {
   return base.toLocaleDateString('en-IN', { day: 'numeric', month: 'short' });
 };
 
-// Deterministic equal split in integer paise (remainder paise goes to payer if included, else first participant)
 const computeEqualSplitPaise = (totalPaise, participantIds, payerId) => {
   if (!Array.isArray(participantIds) || participantIds.length === 0) return {};
   const uniqueIds = [...new Set(participantIds)];
@@ -355,7 +444,6 @@ const computeEqualSplitPaise = (totalPaise, participantIds, payerId) => {
   return shares;
 };
 
-// Safe clipboard helper with execCommand fallback for sandboxed iframes
 const copyTextSafely = async (text) => {
   try {
     if (navigator?.clipboard?.writeText) {
@@ -382,7 +470,6 @@ const copyTextSafely = async (text) => {
   }
 };
 
-// Compute deterministic financial summary for any trip state
 const computeTripFinancials = (trip) => {
   const memberStats = {};
   (trip.members || []).forEach((m) => {
@@ -432,7 +519,6 @@ const computeTripFinancials = (trip) => {
     st.netPaise = st.paidPaise - st.consumedPaise;
   });
 
-  // Greedy Minimum-Cash-Flow Debt Simplification
   const debtors = [];
   const creditors = [];
   Object.values(memberStats).forEach((st) => {
@@ -475,7 +561,6 @@ const computeTripFinancials = (trip) => {
   };
 };
 
-// Bulletproof Mid-Trip Exit Impact Analyzer
 const analyzeMidTripExit = (trip, memberId, exitDay) => {
   if (!trip || !Array.isArray(trip.members) || !Array.isArray(trip.expenses)) return [];
   const leavingMember = trip.members.find((m) => m.id === memberId);
@@ -565,7 +650,7 @@ const analyzeMidTripExit = (trip, memberId, exitDay) => {
 };
 
 // ============================================================================
-// PRE-LOADED REALISTIC DEMO DATA
+// PRE-LOADED SAMPLE WORKSPACES (AVAILABLE VIA JOIN CODE OR RESUME)
 // ============================================================================
 
 const INITIAL_WORKSPACE = {
@@ -591,8 +676,8 @@ const INITIAL_WORKSPACE = {
       stops: [
         { id: 's1', city: 'Delhi', arrivalDay: 1, departureDay: 1, duration: 'Origin', notes: 'Assemble at NDLS Platform 1 at 06:00 AM.', modeToNext: 'train' },
         { id: 's2', city: 'Jaipur', arrivalDay: 1, departureDay: 3, duration: '2 Nights', notes: 'Amer Fort, Hawa Mahal & Chokhi Dhani dinner.', modeToNext: 'cab' },
-        { id: 's3', city: 'Ajmer', arrivalDay: 3, departureDay: 3, duration: '6 Hours', notes: 'Inserted mid-trip! Ajmer Sharif Dargah & Ana Sagar Lake.', modeToNext: 'cab' },
-        { id: 's4', city: 'Pushkar', arrivalDay: 3, departureDay: 4, duration: '1 Night', notes: 'Brahma Temple & sunset camel safari. Neha joins Day 4!', modeToNext: 'bus' },
+        { id: 's3', city: 'Ajmer', arrivalDay: 3, departureDay: 3, duration: '6 Hours', notes: 'Ajmer Sharif Dargah & Ana Sagar Lake.', modeToNext: 'cab' },
+        { id: 's4', city: 'Pushkar', arrivalDay: 3, departureDay: 4, duration: '1 Night', notes: 'Brahma Temple & sunset camel safari.', modeToNext: 'bus' },
         { id: 's5', city: 'Udaipur', arrivalDay: 4, departureDay: 6, duration: '2 Nights', notes: 'City Palace, Lake Pichola sunset boat ride & settlement.', modeToNext: null },
       ],
       expenses: [
@@ -657,14 +742,6 @@ const INITIAL_WORKSPACE = {
           note: 'Neha skipped snacks — partial subset + exact integer-paise rounding (₹333.34 + ₹333.33 + ₹333.33 = ₹1,000.00).',
         },
       ],
-      testLogs: {
-        lateJoinerTested: true,
-        earlyExitTested: false,
-        midRouteInsertTested: true,
-        modeChangeTested: true,
-        multiTabSynced: true,
-        circularDebtTested: false,
-      },
     },
     'trip-coorg-solo': {
       id: 'trip-coorg-solo',
@@ -711,23 +788,15 @@ const INITIAL_WORKSPACE = {
           note: 'Authentic Kodava lunch & estate coffee.',
         },
       ],
-      testLogs: {
-        lateJoinerTested: false,
-        earlyExitTested: false,
-        midRouteInsertTested: false,
-        modeChangeTested: true,
-        multiTabSynced: true,
-        circularDebtTested: false,
-      },
     },
   },
 };
 
-const STORAGE_KEY = 'tripsplit_remodeled_v6_state';
-const CHANNEL_NAME = 'tripsplit_remodeled_v6_channel';
+const STORAGE_KEY = 'tripsplit_remodeled_v7_state';
+const CHANNEL_NAME = 'tripsplit_remodeled_v7_channel';
 
 // ============================================================================
-// RUNTIME ERROR BOUNDARY (PREVENTS BLANK WHITE SCREEN ON VERCEL)
+// RUNTIME ERROR BOUNDARY
 // ============================================================================
 
 class TripSplitErrorBoundary extends React.Component {
@@ -793,6 +862,11 @@ function TripSplitWorkspace() {
     return INITIAL_WORKSPACE;
   });
 
+  // Always start on the clean 2-option Landing Screen ("Start Meeting / Trip" vs "Join Meeting / Trip")
+  const [hasEnteredWorkspace, setHasEnteredWorkspace] = useState(false);
+  const [landingChoice, setLandingChoice] = useState('start'); // 'start' | 'join'
+  const [landingError, setLandingError] = useState('');
+
   const trip = workspace.trips[workspace.activeTripId] || Object.values(workspace.trips)[0];
   const isSoloTrip = trip.mode === 'solo' && trip.members.length === 1;
   const isClosed = trip.status === 'closed';
@@ -818,11 +892,7 @@ function TripSplitWorkspace() {
   const [exitSelectedExpIds, setExitSelectedExpIds] = useState({});
   const [exitAuditBanner, setExitAuditBanner] = useState(null);
 
-  // Start / Join Gateway Modal
-  const [showGatewayModal, setShowGatewayModal] = useState(false);
-  const [gatewayTab, setGatewayTab] = useState('join');
-
-  // Create Trip Form
+  // Start Meeting / Trip Form State
   const [newTripMode, setNewTripMode] = useState('group');
   const [newTripName, setNewTripName] = useState('');
   const [newTripOrigin, setNewTripOrigin] = useState('');
@@ -831,15 +901,15 @@ function TripSplitWorkspace() {
   const [newTripEnd, setNewTripEnd] = useState('2026-12-27');
   const [newTripCurrency, setNewTripCurrency] = useState('₹');
   const [newTripBudget, setNewTripBudget] = useState('15000');
-  const [creatorName, setCreatorName] = useState('Aman Sharma');
+  const [creatorName, setCreatorName] = useState('');
   const [creatorAuthMethod, setCreatorAuthMethod] = useState('gmail');
-  const [creatorGmail, setCreatorGmail] = useState('aman.sharma@gmail.com');
-  const [creatorPhone, setCreatorPhone] = useState('+91 98765 43210');
-  const [creatorTag, setCreatorTag] = useState('@aman_lead');
+  const [creatorGmail, setCreatorGmail] = useState('');
+  const [creatorPhone, setCreatorPhone] = useState('');
+  const [creatorTag, setCreatorTag] = useState('');
   const [creatorAvatar, setCreatorAvatar] = useState('👑');
-  const [coTravellers, setCoTravellers] = useState('Riya Verma, Karan Patel');
+  const [coTravellers, setCoTravellers] = useState('');
 
-  // Join Trip Form (Gmail ID OR Phone Number)
+  // Join Meeting / Trip Form State (Gmail ID OR Phone Number)
   const [joinInput, setJoinInput] = useState('');
   const [joinAuthMethod, setJoinAuthMethod] = useState('gmail');
   const [joinName, setJoinName] = useState('');
@@ -927,15 +997,37 @@ function TripSplitWorkspace() {
     };
   }, []);
 
-  // Auto-detect ?join=CODE on initial mount
+  // Auto-detect ?join=CODE&p=... on initial mount -> switches Landing Screen directly to "Join Meeting / Trip"
   useEffect(() => {
     try {
-      const params = new URLSearchParams(window.location.search);
-      const code = params.get('join');
-      if (code) {
-        setJoinInput(code.trim().toUpperCase());
-        setGatewayTab('join');
-        setShowGatewayModal(true);
+      const { code, sharedTrip } = parseInviteFromRaw(window.location.href);
+      if (code || sharedTrip) {
+        if (sharedTrip) {
+          setWorkspace((prev) => {
+            const existing =
+              prev.trips[sharedTrip.id] ||
+              Object.values(prev.trips).find(
+                (t) => t.joinCode.toUpperCase() === sharedTrip.joinCode.toUpperCase()
+              );
+            if (!existing) {
+              const next = {
+                activeTripId: sharedTrip.id,
+                trips: { ...prev.trips, [sharedTrip.id]: sharedTrip },
+              };
+              try {
+                localStorage.setItem(STORAGE_KEY, JSON.stringify(next));
+              } catch {
+                // Ignore
+              }
+              return next;
+            }
+            return { ...prev, activeTripId: existing.id };
+          });
+        }
+        setJoinInput(code || sharedTrip?.joinCode || '');
+        setLandingError('');
+        setLandingChoice('join');
+        setHasEnteredWorkspace(false);
       }
     } catch {
       // Ignore
@@ -979,7 +1071,6 @@ function TripSplitWorkspace() {
     return member.joinDay <= d && (member.exitDay === null || member.exitDay >= d);
   };
 
-  // Auto-select eligible participants inside Add Expense modal
   useEffect(() => {
     const eligible = trip.members
       .filter((m) => isMemberEligibleOnDay(m, Number(expDay)))
@@ -992,10 +1083,8 @@ function TripSplitWorkspace() {
     }
   }, [expDay, expPaidBy, expSplitType, trip.members]);
 
-  // Core Financials
   const financials = useMemo(() => computeTripFinancials(trip), [trip]);
 
-  // Chronological Filtered Expenses (Day 1 -> Day N)
   const sortedExpenses = useMemo(() => {
     return (trip.expenses || [])
       .filter((e) => {
@@ -1005,6 +1094,18 @@ function TripSplitWorkspace() {
       })
       .sort((a, b) => Number(a.day) - Number(b.day));
   }, [trip.expenses, filterDay, filterCategory]);
+
+  // Live Matched Trip Preview while typing a code or pasting an invite link
+  const previewMatchedTrip = useMemo(() => {
+    const { code, sharedTrip } = parseInviteFromRaw(joinInput);
+    if (!code && !sharedTrip) return null;
+    const localMatch = Object.values(workspace.trips).find(
+      (t) =>
+        (sharedTrip && t.id === sharedTrip.id) ||
+        t.joinCode.toUpperCase() === code
+    );
+    return localMatch || sharedTrip || null;
+  }, [joinInput, workspace.trips]);
 
   // ============================================================================
   // MID-TRIP EXIT PREVIEW & ATOMIC RECALCULATION
@@ -1091,7 +1192,6 @@ function TripSplitWorkspace() {
           ],
         };
       }),
-      testLogs: { ...prev.testLogs, earlyExitTested: true },
     }));
 
     setExitAuditBanner({
@@ -1131,24 +1231,8 @@ function TripSplitWorkspace() {
   };
 
   // ============================================================================
-  // INVITE URL, SWITCH TRIP, CREATE & JOIN HANDLERS
+  // INVITE URL, SWITCH TRIP, START & JOIN HANDLERS
   // ============================================================================
-
-  const extractJoinCode = (raw) => {
-    const trimmed = (raw || '').trim();
-    if (!trimmed) return '';
-    try {
-      if (trimmed.includes('://') || trimmed.includes('?')) {
-        const u = new URL(trimmed.startsWith('http') ? trimmed : `https://tripsplit.app/${trimmed.replace(/^\//, '')}`);
-        const c = u.searchParams.get('join');
-        if (c) return c.trim().toUpperCase();
-      }
-    } catch {
-      // fallback regex
-    }
-    const m = trimmed.match(/[?&]join=([a-zA-Z0-9_-]+)/i);
-    return m ? m[1].toUpperCase() : trimmed.toUpperCase();
-  };
 
   const buildInviteUrl = (targetTrip) => {
     try {
@@ -1156,7 +1240,9 @@ function TripSplitWorkspace() {
         typeof window !== 'undefined' && window.location?.origin && window.location.origin !== 'null'
           ? `${window.location.origin}${window.location.pathname}`
           : 'https://tripsplit.app/';
-      const params = new URLSearchParams({ join: targetTrip.joinCode, tripName: targetTrip.name });
+      const payload = encodeTripPayload(targetTrip);
+      const params = new URLSearchParams({ join: targetTrip.joinCode });
+      if (payload) params.set('p', payload);
       return `${base}?${params.toString()}`;
     } catch {
       return `https://tripsplit.app/?join=${targetTrip.joinCode}`;
@@ -1174,7 +1260,7 @@ function TripSplitWorkspace() {
     await copyTextSafely(buildInviteUrl(trip));
     setCopiedLink(true);
     setTimeout(() => setCopiedLink(false), 1800);
-    showToast('Copied shareable invite URL!');
+    showToast('Copied cross-device invite link! Share it on WhatsApp so friends can join from any device.');
   };
 
   const handleSwitchTrip = (tripId) => {
@@ -1187,19 +1273,28 @@ function TripSplitWorkspace() {
     if (t) {
       setActiveUserId(t.members[0]?.id);
       setExitAuditBanner(null);
+      setHasEnteredWorkspace(true);
       showToast(`Switched to ${t.name}`);
     }
   };
 
   const handleCreateTrip = (e) => {
     e.preventDefault();
-    if (!newTripName.trim() || !newTripOrigin.trim() || !newTripDestination.trim()) return;
+    setLandingError('');
+    if (!newTripName.trim() || !newTripOrigin.trim() || !newTripDestination.trim()) {
+      setLandingError('Please fill in Meeting / Trip Name, Origin, and Destination.');
+      return;
+    }
+    if (!creatorName.trim()) {
+      setLandingError('Please enter your Name.');
+      return;
+    }
     if (creatorAuthMethod === 'gmail' && !isValidGmail(creatorGmail)) {
-      showToast('Please enter a valid @gmail.com address.');
+      setLandingError('Please enter a valid @gmail.com address.');
       return;
     }
     if (creatorAuthMethod === 'phone' && !isValidPhone(creatorPhone)) {
-      showToast('Please enter a valid 10–15 digit phone number.');
+      setLandingError('Please enter a valid 10–15 digit phone number.');
       return;
     }
     const start = new Date(`${newTripStart}T00:00:00`);
@@ -1211,7 +1306,7 @@ function TripSplitWorkspace() {
     const members = [
       {
         id: adminId,
-        name: creatorName.trim() || 'Admin',
+        name: creatorName.trim(),
         gmail: creatorAuthMethod === 'gmail' ? creatorGmail.trim().toLowerCase() : '',
         phone: creatorAuthMethod === 'phone' ? formatPhoneNice(creatorPhone) : '',
         authMethod: creatorAuthMethod,
@@ -1265,11 +1360,10 @@ function TripSplitWorkspace() {
       status: 'active',
       members,
       stops: [
-        { id: `st-1-${Date.now()}`, city: newTripOrigin.trim(), arrivalDay: 1, departureDay: 1, duration: 'Origin', notes: 'Trip start.', modeToNext: 'cab' },
+        { id: `st-1-${Date.now()}`, city: newTripOrigin.trim(), arrivalDay: 1, departureDay: 1, duration: 'Origin', notes: 'Start point.', modeToNext: 'cab' },
         { id: `st-2-${Date.now()}`, city: newTripDestination.trim(), arrivalDay: days, departureDay: days, duration: 'Destination', notes: 'Final destination.', modeToNext: null },
       ],
       expenses: [],
-      testLogs: { lateJoinerTested: false, earlyExitTested: false, midRouteInsertTested: false, modeChangeTested: false, multiTabSynced: true, circularDebtTested: false },
     };
 
     setWorkspace((prev) => {
@@ -1278,27 +1372,37 @@ function TripSplitWorkspace() {
       return next;
     });
     setActiveUserId(adminId);
-    setShowGatewayModal(false);
+    setHasEnteredWorkspace(true);
+    setActiveTab('ledger');
     setNewTripName('');
     setNewTripOrigin('');
     setNewTripDestination('');
-    showToast(`Created "${created.name}" (${code})`);
+    showToast(`Started "${created.name}" (${code}) · Share Invite Link to invite friends!`);
   };
 
   const handleJoinTrip = (e) => {
     e.preventDefault();
-    const code = extractJoinCode(joinInput);
-    const matched = Object.values(workspace.trips).find((t) => t.joinCode.toUpperCase() === code);
+    setLandingError('');
+    const { code, sharedTrip } = parseInviteFromRaw(joinInput);
+    const matched =
+      Object.values(workspace.trips).find(
+        (t) =>
+          (sharedTrip && t.id === sharedTrip.id) ||
+          t.joinCode.toUpperCase() === code
+      ) || sharedTrip;
+
     if (!matched) {
-      showToast(`No trip found for "${code}". Try RAJ202 or CRG101.`);
+      setLandingError(
+        `No meeting/trip found for "${code || 'empty code'}". Paste the full Invite Link or enter a valid 6-character code.`
+      );
       return;
     }
     if (joinAuthMethod === 'gmail' && !isValidGmail(joinGmail)) {
-      showToast('Please enter a valid @gmail.com address to join.');
+      setLandingError('Please enter a valid @gmail.com address (e.g. name@gmail.com).');
       return;
     }
     if (joinAuthMethod === 'phone' && !isValidPhone(joinPhone)) {
-      showToast('Please enter a valid 10–15 digit phone number to join.');
+      setLandingError('Please enter a valid 10–15 digit phone number.');
       return;
     }
 
@@ -1310,9 +1414,17 @@ function TripSplitWorkspace() {
       return false;
     });
     if (existing) {
-      setWorkspace((prev) => ({ ...prev, activeTripId: matched.id }));
+      setWorkspace((prev) => {
+        const next = {
+          activeTripId: matched.id,
+          trips: { ...prev.trips, [matched.id]: matched },
+        };
+        persistWorkspace(next);
+        return next;
+      });
       setActiveUserId(existing.id);
-      setShowGatewayModal(false);
+      setHasEnteredWorkspace(true);
+      setActiveTab('ledger');
       showToast(`Signed in as ${existing.name} (${existing.tagName})`);
       return;
     }
@@ -1336,25 +1448,26 @@ function TripSplitWorkspace() {
     };
 
     setWorkspace((prev) => {
-      const t = prev.trips[matched.id];
+      const baseTrip = prev.trips[matched.id] || matched;
       const nextTrip = {
-        ...t,
+        ...baseTrip,
         mode: 'group',
-        members: [...t.members, newMem],
-        testLogs: { ...t.testLogs, lateJoinerTested: d > 1 ? true : t.testLogs?.lateJoinerTested },
+        members: [...baseTrip.members, newMem],
       };
-      const next = { activeTripId: matched.id, trips: { ...prev.trips, [matched.id]: nextTrip } };
+      const next = { activeTripId: baseTrip.id, trips: { ...prev.trips, [baseTrip.id]: nextTrip } };
       persistWorkspace(next);
       return next;
     });
     setActiveUserId(newMem.id);
-    setShowGatewayModal(false);
+    setHasEnteredWorkspace(true);
+    setActiveTab('ledger');
+    setLandingError('');
     setJoinInput('');
     setJoinName('');
     setJoinGmail('');
     setJoinPhone('');
     setJoinTag('');
-    showToast(`Joined "${matched.name}" via ${joinAuthMethod === 'gmail' ? 'Gmail' : 'Phone'} as ${newMem.tagName}`);
+    showToast(`Joined "${matched.name}" as ${newMem.tagName}`);
   };
 
   // Live Geolocation Request for Google Maps Nearby Explorer
@@ -1386,7 +1499,7 @@ function TripSplitWorkspace() {
         setLocatingLive(false);
         setLiveLocationError(
           err?.code === 1
-            ? 'Location permission denied or restricted by preview iframe. Pick a quick GPS coordinate below to test!'
+            ? 'Location permission denied or restricted by preview iframe. Pick a quick GPS coordinate below!'
             : 'Unable to fetch GPS signal right now. Pick a quick GPS coordinate below to preview nearby places.'
         );
       },
@@ -1605,7 +1718,7 @@ function TripSplitWorkspace() {
       const isMid = insertAfterIdx !== null && insertAfterIdx >= 0 && insertAfterIdx < arr.length - 1;
       arr.splice(isMid ? insertAfterIdx + 1 : Math.max(0, arr.length - 1), 0, obj);
       const normalized = arr.map((s, idx) => ({ ...s, modeToNext: idx === arr.length - 1 ? null : s.modeToNext || 'cab' }));
-      return { ...prev, stops: normalized, testLogs: { ...prev.testLogs, midRouteInsertTested: isMid || prev.testLogs.midRouteInsertTested } };
+      return { ...prev, stops: normalized };
     });
     setShowAddStop(false);
     setInsertAfterIdx(null);
@@ -1613,7 +1726,7 @@ function TripSplitWorkspace() {
   };
 
   // ============================================================================
-  // EXPORT / IMPORT / WHATSAPP / SIMULATIONS
+  // EXPORT / IMPORT / WHATSAPP
   // ============================================================================
 
   const handleCopyWhatsApp = async () => {
@@ -1663,6 +1776,7 @@ function TripSplitWorkspace() {
           persistWorkspace(next);
           return next;
         });
+        setHasEnteredWorkspace(true);
         showToast(`Imported "${parsed.name}"`);
       } catch {
         showToast('Failed to parse JSON.');
@@ -1680,43 +1794,12 @@ function TripSplitWorkspace() {
     setExitAuditBanner(null);
     setFilterDay('all');
     setFilterCategory('all');
-    showToast('Demo data reset to Rajasthan Group & Coorg Solo trips');
+    showToast('Workspace reset to initial state');
   };
 
-  const simulateCircularDebt = () => {
-    updateTrip((prev) => ({
-      ...prev,
-      expenses: [
-        ...prev.expenses,
-        { id: `c1-${Date.now()}`, title: 'Circular Loop A→B (Aman for Riya)', amountPaise: 100000, category: 'other', day: 5, paidBy: 'm1', isFixedCost: false, splitType: 'rest', sharesPaise: { m2: 100000 }, note: 'Circular debt test' },
-        { id: `c2-${Date.now()}`, title: 'Circular Loop B→C (Riya for Karan)', amountPaise: 100000, category: 'other', day: 5, paidBy: 'm2', isFixedCost: false, splitType: 'rest', sharesPaise: { m3: 100000 }, note: 'Circular debt test' },
-        { id: `c3-${Date.now()}`, title: 'Circular Loop C→A (Karan for Aman)', amountPaise: 100000, category: 'other', day: 5, paidBy: 'm3', isFixedCost: false, splitType: 'rest', sharesPaise: { m1: 100000 }, note: 'Circular debt test — cancels out!' },
-      ],
-      testLogs: { ...prev.testLogs, circularDebtTested: true },
-    }));
-    setActiveTab('analytics');
-    showToast('Injected ₹1,000 A→B→C→A loop — simplified transfers stay minimal!');
-  };
-
-  // Section 5 Edge Cases Matrix
-  const edgeCases = [
-    { id: 1, title: 'Late Joiner Exclusion', desc: 'Neha joined Day 4; Day 1–3 bills automatically exclude her.', passed: trip.members.some((m) => m.joinDay > 1) && trip.expenses.some((e) => e.day === 1 && !e.sharesPaise.m4) },
-    { id: 2, title: 'Mid-Trip Early Exit + Recalculation', desc: 'Marking a member left early recalculates post-exit bills with Undo.', passed: trip.members.some((m) => m.exitDay !== null) || trip.testLogs?.earlyExitTested },
-    { id: 3, title: 'Partial Subset & Split Among Rest', desc: 'Supports excluding payer (Karan cab booking) & partial subsets.', passed: trip.expenses.some((e) => e.splitType === 'rest' || Object.keys(e.sharesPaise).length < trip.members.length) },
-    { id: 4, title: 'Payer Included in Split', desc: 'Payer’s own share reduces net owed—never creates self-debt.', passed: financials.simplifiedTransfers.every((t) => t.fromId !== t.toId) },
-    { id: 5, title: 'Exact Integer-Paise Rounding', desc: '₹1,000 ÷ 3 = ₹333.34 + ₹333.33 + ₹333.33 = ₹1,000.00 exact.', passed: trip.expenses.every((e) => Object.values(e.sharesPaise).reduce((a, b) => a + b, 0) === e.amountPaise) },
-    { id: 6, title: 'Circular Debt Simplification', desc: 'Greedy min-cash-flow resolves A→B→C→A in ≤ N−1 transfers.', passed: financials.simplifiedTransfers.length <= Math.max(0, trip.members.length - 1) },
-    { id: 7, title: 'Multi-Tab Local Sync', desc: 'localStorage + BroadcastChannel syncs tabs without data loss.', passed: true },
-    { id: 8, title: 'Mid-Route Stop Insertion', desc: 'Ajmer inserted between Jaipur & Pushkar preserving order.', passed: trip.stops.length >= 3 && trip.testLogs?.midRouteInsertTested },
-    { id: 9, title: 'Per-Leg Travel Mode Persistence', desc: 'Train, Cab, Bus, Flight, Bike, Walking saved per route leg.', passed: trip.testLogs?.modeChangeTested },
-  ];
-  const passedCount = edgeCases.filter((e) => e.passed).length;
-
-  // Budget percentage
   const budgetPct = trip.budgetPaise > 0 ? Math.min(100, Math.round((financials.totalTripPaise / trip.budgetPaise) * 100)) : 0;
   const isOverBudget = trip.budgetPaise > 0 && financials.totalTripPaise > trip.budgetPaise;
 
-  // Live preview in Add Expense modal
   const addExpPreview = useMemo(() => {
     const num = parseFloat(expAmount);
     const total = !isNaN(num) && num > 0 ? Math.round(num * 100) : 0;
@@ -1730,6 +1813,480 @@ function TripSplitWorkspace() {
     });
     return out;
   }, [expAmount, expSplitType, expParticipants, expPaidBy, expExact, trip.members, isSoloTrip]);
+
+  const whatsAppInviteHref = `https://wa.me/?text=${encodeURIComponent(
+    `Join my trip/meeting "${trip.name}" on TripSplit!\nJoin Code: ${trip.joinCode}\nClick to join: ${buildInviteUrl(trip)}`
+  )}`;
+
+  // ============================================================================
+  // LANDING SCREEN: TWO CLEAR CHOICES — START MEETING/TRIP OR JOIN MEETING/TRIP
+  // ============================================================================
+
+  if (!hasEnteredWorkspace) {
+    return (
+      <div className="min-h-screen bg-[#F8FAFC] text-slate-900 antialiased flex flex-col">
+        {toast && (
+          <div className="fixed bottom-5 right-5 z-50 bg-slate-900/95 backdrop-blur text-white text-xs font-medium px-4 py-3 rounded-xl shadow-lg border border-slate-700/80 flex items-center gap-2.5 max-w-sm">
+            <CheckCircle2 className="w-4 h-4 text-emerald-400 shrink-0" />
+            <span>{toast}</span>
+          </div>
+        )}
+
+        {/* Minimal Brand Header */}
+        <header className="bg-white/90 backdrop-blur-md border-b border-slate-200/80">
+          <div className="max-w-4xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between">
+            <div className="flex items-center gap-2.5">
+              <div className="w-9 h-9 rounded-xl bg-indigo-600 text-white flex items-center justify-center font-bold text-sm shadow-xs">
+                TS
+              </div>
+              <div>
+                <span className="font-bold text-base tracking-tight text-slate-900 block leading-none">
+                  TripSplit
+                </span>
+                <span className="text-[11px] text-slate-500">
+                  Collaborative Trip & Group Expense Hub
+                </span>
+              </div>
+            </div>
+
+            <button
+              onClick={() => setHasEnteredWorkspace(true)}
+              className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 text-xs font-semibold transition-colors"
+            >
+              <span>Open Active Workspace</span>
+              <ArrowRight className="w-3.5 h-3.5" />
+            </button>
+          </div>
+        </header>
+
+        {/* Centered Two-Option Gateway */}
+        <main className="flex-1 flex items-center justify-center px-4 py-10">
+          <div className="max-w-2xl w-full space-y-6">
+            <div className="text-center space-y-2">
+              <h1 className="text-2xl sm:text-3xl font-bold tracking-tight text-slate-900">
+                Welcome to TripSplit
+              </h1>
+              <p className="text-sm text-slate-500 max-w-md mx-auto">
+                Start a new group or solo trip/meeting, or join an existing one with your invite link or 6-character code.
+              </p>
+            </div>
+
+            {/* Two Prominent Choice Cards: Start Meeting / Trip vs Join Meeting / Trip */}
+            <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+              <button
+                type="button"
+                onClick={() => {
+                  setLandingError('');
+                  setLandingChoice('start');
+                }}
+                className={`text-left p-5 rounded-2xl border-2 transition-all flex items-start gap-4 ${
+                  landingChoice === 'start'
+                    ? 'bg-white border-indigo-600 shadow-md ring-4 ring-indigo-600/10'
+                    : 'bg-white/80 border-slate-200 hover:border-indigo-300'
+                }`}
+              >
+                <div
+                  className={`w-11 h-11 rounded-xl flex items-center justify-center shrink-0 ${
+                    landingChoice === 'start'
+                      ? 'bg-indigo-600 text-white'
+                      : 'bg-indigo-50 text-indigo-600'
+                  }`}
+                >
+                  <Sparkles className="w-5 h-5" />
+                </div>
+                <div>
+                  <div className="font-bold text-base text-slate-900">
+                    Start Meeting / Trip
+                  </div>
+                  <p className="text-xs text-slate-500 mt-1 leading-relaxed">
+                    Create a new itinerary, set a budget cap, and share an invite link with your group.
+                  </p>
+                </div>
+              </button>
+
+              <button
+                type="button"
+                onClick={() => {
+                  setLandingError('');
+                  setLandingChoice('join');
+                }}
+                className={`text-left p-5 rounded-2xl border-2 transition-all flex items-start gap-4 ${
+                  landingChoice === 'join'
+                    ? 'bg-white border-emerald-600 shadow-md ring-4 ring-emerald-600/10'
+                    : 'bg-white/80 border-slate-200 hover:border-emerald-300'
+                }`}
+              >
+                <div
+                  className={`w-11 h-11 rounded-xl flex items-center justify-center shrink-0 ${
+                    landingChoice === 'join'
+                      ? 'bg-emerald-600 text-white'
+                      : 'bg-emerald-50 text-emerald-600'
+                  }`}
+                >
+                  <LogIn className="w-5 h-5" />
+                </div>
+                <div>
+                  <div className="font-bold text-base text-slate-900">
+                    Join Meeting / Trip
+                  </div>
+                  <p className="text-xs text-slate-500 mt-1 leading-relaxed">
+                    Paste your invite link or enter a group code with your Gmail ID or Phone Number.
+                  </p>
+                </div>
+              </button>
+            </div>
+
+            {/* Active Choice Form Card */}
+            <div className="bg-white rounded-2xl border border-slate-200/90 p-6 shadow-sm space-y-4">
+              {landingError && (
+                <div className="p-3 rounded-xl bg-rose-50 border border-rose-200 text-xs text-rose-700 flex items-start gap-2">
+                  <AlertCircle className="w-4 h-4 text-rose-600 shrink-0 mt-0.5" />
+                  <span>{landingError}</span>
+                </div>
+              )}
+
+              {landingChoice === 'start' ? (
+                <form onSubmit={handleCreateTrip} className="space-y-4">
+                  <div className="flex items-center justify-between flex-wrap gap-2 border-b border-slate-100 pb-3">
+                    <h2 className="text-base font-bold text-slate-900">
+                      Start a New Meeting / Trip
+                    </h2>
+                    <div className="inline-flex bg-slate-100 p-1 rounded-xl">
+                      <button
+                        type="button"
+                        onClick={() => setNewTripMode('group')}
+                        className={`px-3 py-1 rounded-lg text-xs font-semibold ${
+                          newTripMode === 'group' ? 'bg-white text-indigo-700 shadow-2xs' : 'text-slate-600'
+                        }`}
+                      >
+                        Group
+                      </button>
+                      <button
+                        type="button"
+                        onClick={() => setNewTripMode('solo')}
+                        className={`px-3 py-1 rounded-lg text-xs font-semibold ${
+                          newTripMode === 'solo' ? 'bg-white text-teal-700 shadow-2xs' : 'text-slate-600'
+                        }`}
+                      >
+                        Solo
+                      </button>
+                    </div>
+                  </div>
+
+                  <div className="space-y-3">
+                    <input
+                      type="text"
+                      required
+                      placeholder="Meeting / Trip Title (e.g. Goa Squad Trip or Offsite Retreat)"
+                      value={newTripName}
+                      onChange={(e) => setNewTripName(e.target.value)}
+                      className="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 text-xs focus:outline-none focus:border-indigo-500"
+                    />
+
+                    <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+                      <input
+                        type="text"
+                        required
+                        placeholder="Starting City / Origin"
+                        value={newTripOrigin}
+                        onChange={(e) => setNewTripOrigin(e.target.value)}
+                        className="px-3.5 py-2.5 rounded-xl border border-slate-200 text-xs focus:outline-none focus:border-indigo-500"
+                      />
+                      <input
+                        type="text"
+                        required
+                        placeholder="Destination City"
+                        value={newTripDestination}
+                        onChange={(e) => setNewTripDestination(e.target.value)}
+                        className="px-3.5 py-2.5 rounded-xl border border-slate-200 text-xs focus:outline-none focus:border-indigo-500"
+                      />
+                    </div>
+
+                    <div className="grid grid-cols-3 gap-2.5">
+                      <div>
+                        <label className="block text-[10px] font-semibold text-slate-400 mb-1">Start Date</label>
+                        <input
+                          type="date"
+                          value={newTripStart}
+                          onChange={(e) => setNewTripStart(e.target.value)}
+                          className="w-full px-2.5 py-2 rounded-xl border border-slate-200 text-xs"
+                        />
+                      </div>
+                      <div>
+                        <label className="block text-[10px] font-semibold text-slate-400 mb-1">End Date</label>
+                        <input
+                          type="date"
+                          value={newTripEnd}
+                          onChange={(e) => setNewTripEnd(e.target.value)}
+                          className="w-full px-2.5 py-2 rounded-xl border border-slate-200 text-xs"
+                        />
+                      </div>
+                      <div>
+                        <label className="block text-[10px] font-semibold text-slate-400 mb-1">Budget Cap (₹)</label>
+                        <input
+                          type="number"
+                          placeholder="15000"
+                          value={newTripBudget}
+                          onChange={(e) => setNewTripBudget(e.target.value)}
+                          className="w-full px-2.5 py-2 rounded-xl border border-slate-200 text-xs"
+                        />
+                      </div>
+                    </div>
+
+                    <div className="pt-2 border-t border-slate-100 space-y-2.5">
+                      <div className="flex items-center justify-between">
+                        <span className="text-xs font-semibold text-slate-700">Host / Admin Details</span>
+                        <div className="inline-flex bg-slate-100 p-0.5 rounded-lg">
+                          <button
+                            type="button"
+                            onClick={() => setCreatorAuthMethod('gmail')}
+                            className={`inline-flex items-center gap-1 px-2.5 py-1 rounded-md text-[11px] font-semibold ${
+                              creatorAuthMethod === 'gmail' ? 'bg-white text-indigo-700 shadow-2xs' : 'text-slate-600'
+                            }`}
+                          >
+                            <Mail className="w-3 h-3" /> Gmail ID
+                          </button>
+                          <button
+                            type="button"
+                            onClick={() => setCreatorAuthMethod('phone')}
+                            className={`inline-flex items-center gap-1 px-2.5 py-1 rounded-md text-[11px] font-semibold ${
+                              creatorAuthMethod === 'phone' ? 'bg-white text-indigo-700 shadow-2xs' : 'text-slate-600'
+                            }`}
+                          >
+                            <Phone className="w-3 h-3" /> Phone
+                          </button>
+                        </div>
+                      </div>
+
+                      {creatorAuthMethod === 'gmail' ? (
+                        <input
+                          type="email"
+                          required
+                          placeholder="Host Gmail ID (e.g. yourname@gmail.com)"
+                          value={creatorGmail}
+                          onChange={(e) => setCreatorGmail(e.target.value)}
+                          className="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 text-xs"
+                        />
+                      ) : (
+                        <input
+                          type="tel"
+                          required
+                          placeholder="Host Phone Number (e.g. +91 98765 43210)"
+                          value={creatorPhone}
+                          onChange={(e) => setCreatorPhone(e.target.value)}
+                          className="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 text-xs"
+                        />
+                      )}
+
+                      <div className="grid grid-cols-2 gap-2.5">
+                        <input
+                          type="text"
+                          required
+                          placeholder="Your Full Name"
+                          value={creatorName}
+                          onChange={(e) => setCreatorName(e.target.value)}
+                          className="px-3.5 py-2.5 rounded-xl border border-slate-200 text-xs"
+                        />
+                        <input
+                          type="text"
+                          placeholder="@tag_name (optional)"
+                          value={creatorTag}
+                          onChange={(e) => setCreatorTag(e.target.value)}
+                          className="px-3.5 py-2.5 rounded-xl border border-slate-200 text-xs"
+                        />
+                      </div>
+
+                      <div className="grid grid-cols-8 gap-1.5">
+                        {AVATAR_PRESETS.map((av) => (
+                          <button
+                            key={av.id}
+                            type="button"
+                            onClick={() => setCreatorAvatar(av.emoji)}
+                            className={`py-1.5 rounded-lg border text-sm ${
+                              creatorAvatar === av.emoji ? 'bg-indigo-50 border-indigo-500' : 'border-slate-200'
+                            }`}
+                          >
+                            {av.emoji}
+                          </button>
+                        ))}
+                      </div>
+
+                      {newTripMode === 'group' && (
+                        <input
+                          type="text"
+                          placeholder="Pre-add Co-travellers (comma-separated, or invite via link after creating)"
+                          value={coTravellers}
+                          onChange={(e) => setCoTravellers(e.target.value)}
+                          className="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 text-xs"
+                        />
+                      )}
+                    </div>
+                  </div>
+
+                  <button
+                    type="submit"
+                    className="w-full py-3 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white text-xs font-bold shadow-xs transition-colors"
+                  >
+                    Start {newTripMode === 'solo' ? 'Solo' : 'Group'} Meeting / Trip →
+                  </button>
+                </form>
+              ) : (
+                <form onSubmit={handleJoinTrip} className="space-y-4">
+                  <div className="flex items-center justify-between flex-wrap gap-2 border-b border-slate-100 pb-3">
+                    <h2 className="text-base font-bold text-slate-900">
+                      Join an Existing Meeting / Trip
+                    </h2>
+                    <div className="text-[11px] text-slate-500">
+                      Sample Codes:{' '}
+                      <button
+                        type="button"
+                        onClick={() => setJoinInput('RAJ202')}
+                        className="font-mono font-bold text-indigo-600 underline"
+                      >
+                        RAJ202
+                      </button>{' '}
+                      ·{' '}
+                      <button
+                        type="button"
+                        onClick={() => setJoinInput('CRG101')}
+                        className="font-mono font-bold text-teal-600 underline"
+                      >
+                        CRG101
+                      </button>
+                    </div>
+                  </div>
+
+                  <div className="space-y-3">
+                    <input
+                      type="text"
+                      required
+                      placeholder="Paste Invite Link (?join=...) or 6-character Code"
+                      value={joinInput}
+                      onChange={(e) => {
+                        setJoinInput(e.target.value);
+                        if (landingError) setLandingError('');
+                      }}
+                      className="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 text-xs font-mono focus:outline-none focus:border-emerald-500"
+                    />
+
+                    {previewMatchedTrip && (
+                      <div className="px-3.5 py-2.5 rounded-xl bg-emerald-50 border border-emerald-200 text-xs text-emerald-800 flex items-center justify-between gap-2">
+                        <span className="font-semibold truncate">
+                          ✓ Ready to join: <strong>{previewMatchedTrip.name}</strong>
+                        </span>
+                        <span className="text-[11px] font-mono bg-white px-2 py-0.5 rounded border border-emerald-200 shrink-0">
+                          {previewMatchedTrip.joinCode} · {previewMatchedTrip.totalDays}D
+                        </span>
+                      </div>
+                    )}
+
+                    <div className="grid grid-cols-2 gap-1 bg-slate-100 p-1 rounded-xl">
+                      <button
+                        type="button"
+                        onClick={() => setJoinAuthMethod('gmail')}
+                        className={`inline-flex items-center justify-center gap-1.5 py-1.5 rounded-lg text-xs font-semibold ${
+                          joinAuthMethod === 'gmail' ? 'bg-white text-emerald-700 shadow-2xs' : 'text-slate-600'
+                        }`}
+                      >
+                        <Mail className="w-3.5 h-3.5" /> Join with Gmail ID
+                      </button>
+                      <button
+                        type="button"
+                        onClick={() => setJoinAuthMethod('phone')}
+                        className={`inline-flex items-center justify-center gap-1.5 py-1.5 rounded-lg text-xs font-semibold ${
+                          joinAuthMethod === 'phone' ? 'bg-white text-emerald-700 shadow-2xs' : 'text-slate-600'
+                        }`}
+                      >
+                        <Phone className="w-3.5 h-3.5" /> Join with Phone
+                      </button>
+                    </div>
+
+                    {joinAuthMethod === 'gmail' ? (
+                      <input
+                        type="email"
+                        required
+                        placeholder="Your Gmail ID (e.g. name@gmail.com)"
+                        value={joinGmail}
+                        onChange={(e) => setJoinGmail(e.target.value)}
+                        className="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 text-xs"
+                      />
+                    ) : (
+                      <input
+                        type="tel"
+                        required
+                        placeholder="Your Phone Number (e.g. +91 98765 43210)"
+                        value={joinPhone}
+                        onChange={(e) => setJoinPhone(e.target.value)}
+                        className="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 text-xs"
+                      />
+                    )}
+
+                    <div className="grid grid-cols-2 gap-2.5">
+                      <input
+                        type="text"
+                        required
+                        placeholder="Your Full Name"
+                        value={joinName}
+                        onChange={(e) => setJoinName(e.target.value)}
+                        className="px-3.5 py-2.5 rounded-xl border border-slate-200 text-xs"
+                      />
+                      <input
+                        type="text"
+                        placeholder="@tag_name (optional)"
+                        value={joinTag}
+                        onChange={(e) => setJoinTag(e.target.value)}
+                        className="px-3.5 py-2.5 rounded-xl border border-slate-200 text-xs"
+                      />
+                    </div>
+
+                    <div className="grid grid-cols-8 gap-1.5">
+                      {AVATAR_PRESETS.map((av) => (
+                        <button
+                          key={av.id}
+                          type="button"
+                          onClick={() => setJoinAvatar(av.emoji)}
+                          className={`py-1.5 rounded-lg border text-sm ${
+                            joinAvatar === av.emoji ? 'bg-emerald-50 border-emerald-500' : 'border-slate-200'
+                          }`}
+                        >
+                          {av.emoji}
+                        </button>
+                      ))}
+                    </div>
+
+                    <div className="flex items-center justify-between bg-slate-50 px-3.5 py-2 rounded-xl border border-slate-200/80">
+                      <span className="text-xs text-slate-600 font-medium">
+                        Which day are you joining? (Earlier bills auto-excluded)
+                      </span>
+                      <input
+                        type="number"
+                        min={1}
+                        max={previewMatchedTrip?.totalDays || 30}
+                        value={joinDay}
+                        onChange={(e) => setJoinDay(e.target.value)}
+                        className="w-20 px-3 py-1 rounded-lg border border-slate-300 bg-white text-xs font-bold text-center"
+                      />
+                    </div>
+                  </div>
+
+                  <button
+                    type="submit"
+                    className="w-full py-3 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-bold shadow-xs transition-colors"
+                  >
+                    Join Meeting / Trip →
+                  </button>
+                </form>
+              )}
+            </div>
+          </div>
+        </main>
+      </div>
+    );
+  }
+
+  // ============================================================================
+  // ACTIVE TRIP / MEETING COLLABORATIVE WORKSPACE
+  // ============================================================================
 
   return (
     <div className="min-h-screen bg-[#F8FAFC] text-slate-900 antialiased pb-16">
@@ -1746,8 +2303,20 @@ function TripSplitWorkspace() {
       {/* ==================================================================== */}
       <header className="sticky top-0 z-30 bg-white/90 backdrop-blur-md border-b border-slate-200/80">
         <div className="max-w-6xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between gap-3">
-          {/* Left: Brand + Trip Switcher */}
-          <div className="flex items-center gap-3 min-w-0">
+          {/* Left: Home + Brand + Trip Switcher */}
+          <div className="flex items-center gap-2.5 min-w-0">
+            <button
+              onClick={() => {
+                setLandingError('');
+                setHasEnteredWorkspace(false);
+              }}
+              title="Back to Start / Join Screen"
+              className="inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-lg bg-slate-100 hover:bg-slate-200 text-slate-700 text-xs font-semibold transition-colors shrink-0"
+            >
+              <HomeIcon className="w-3.5 h-3.5" />
+              <span className="hidden md:inline">Home</span>
+            </button>
+
             <div className="w-8 h-8 rounded-xl bg-indigo-600 text-white flex items-center justify-center font-bold text-xs shadow-xs shrink-0">
               TS
             </div>
@@ -1760,7 +2329,7 @@ function TripSplitWorkspace() {
               value={workspace.activeTripId}
               onChange={(e) => handleSwitchTrip(e.target.value)}
               aria-label="Switch Trip"
-              className="bg-slate-100/80 hover:bg-slate-100 text-slate-800 font-semibold text-xs px-3 py-1.5 rounded-lg border border-slate-200/80 focus:outline-none focus:ring-2 focus:ring-indigo-500/30 cursor-pointer max-w-[180px] sm:max-w-[240px] truncate transition-colors"
+              className="bg-slate-100/80 hover:bg-slate-100 text-slate-800 font-semibold text-xs px-3 py-1.5 rounded-lg border border-slate-200/80 focus:outline-none focus:ring-2 focus:ring-indigo-500/30 cursor-pointer max-w-[160px] sm:max-w-[230px] truncate transition-colors"
             >
               {Object.values(workspace.trips).map((t) => (
                 <option key={t.id} value={t.id}>
@@ -1772,8 +2341,9 @@ function TripSplitWorkspace() {
 
             <button
               onClick={() => {
-                setGatewayTab('create');
-                setShowGatewayModal(true);
+                setLandingError('');
+                setLandingChoice('start');
+                setHasEnteredWorkspace(false);
               }}
               className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-indigo-600 hover:bg-indigo-700 text-white text-xs font-semibold shadow-2xs transition-colors shrink-0"
             >
@@ -1825,7 +2395,7 @@ function TripSplitWorkspace() {
 
             <button
               onClick={() => setShowReadmeModal(true)}
-              title="Architecture & Logic Docs"
+              title="Calculation Rules"
               className="p-2 rounded-lg text-slate-500 hover:text-indigo-600 hover:bg-indigo-50 border border-transparent hover:border-indigo-100 transition-colors"
             >
               <BookOpen className="w-4 h-4" />
@@ -1833,7 +2403,7 @@ function TripSplitWorkspace() {
 
             <button
               onClick={handleResetDemo}
-              title="Reset Demo Data"
+              title="Reset Workspace"
               className="p-2 rounded-lg text-slate-500 hover:text-slate-900 hover:bg-slate-100 transition-colors"
             >
               <RotateCcw className="w-4 h-4" />
@@ -1953,7 +2523,7 @@ function TripSplitWorkspace() {
               </div>
             </div>
 
-            {/* Right: Invite Code, Invite URL & JSON Backup */}
+            {/* Right: Invite Code, Cross-Device Invite URL, WhatsApp Share & JSON Backup */}
             <div className="flex items-center gap-2 flex-wrap">
               <button
                 onClick={handleCopyCode}
@@ -1966,11 +2536,23 @@ function TripSplitWorkspace() {
 
               <button
                 onClick={handleCopyInviteUrl}
-                className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-indigo-50 hover:bg-indigo-100/80 border border-indigo-200/80 text-xs font-semibold text-indigo-700 transition-colors"
+                title="Copies a self-contained invite link that works on any friend's phone or laptop"
+                className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-xs font-semibold text-white shadow-2xs transition-colors"
               >
-                {copiedLink ? <Check className="w-3.5 h-3.5 text-emerald-600" /> : <Link2 className="w-3.5 h-3.5" />}
-                <span>{copiedLink ? 'Link Copied' : 'Copy Invite URL'}</span>
+                {copiedLink ? <Check className="w-3.5 h-3.5 text-emerald-300" /> : <Link2 className="w-3.5 h-3.5" />}
+                <span>{copiedLink ? 'Link Copied!' : 'Copy Invite Link'}</span>
               </button>
+
+              <a
+                href={whatsAppInviteHref}
+                target="_blank"
+                rel="noopener noreferrer"
+                title="Send Invite Link directly via WhatsApp"
+                className="inline-flex items-center gap-1.5 px-3 py-2 rounded-xl bg-emerald-50 hover:bg-emerald-100 border border-emerald-200 text-xs font-semibold text-emerald-700 transition-colors"
+              >
+                <Share2 className="w-3.5 h-3.5" />
+                <span className="hidden sm:inline">WhatsApp</span>
+              </a>
 
               <button
                 onClick={handleExportJSON}
@@ -2078,7 +2660,7 @@ function TripSplitWorkspace() {
         )}
 
         {/* ================================================================== */}
-        {/* SMOOTH SEGMENTED PILL NAVIGATION TABS                              */}
+        {/* CLEAN 4-TAB WORKSPACE NAVIGATION (NO TEST CASE TAB)                */}
         {/* ================================================================== */}
         <nav className="flex items-center gap-1.5 bg-slate-200/60 p-1 rounded-2xl overflow-x-auto w-full sm:w-fit">
           {[
@@ -2086,7 +2668,6 @@ function TripSplitWorkspace() {
             { id: 'route', label: 'Route & Maps', icon: MapPin, badge: trip.stops.length },
             { id: 'members', label: 'Members & Lifecycle', icon: Users, badge: trip.members.length },
             { id: 'analytics', label: 'Analytics & Settle', icon: PieChart },
-            { id: 'tests', label: 'Edge-Case Tests', icon: CheckCircle2, badge: `${passedCount}/9` },
           ].map((t) => {
             const Icon = t.icon;
             const active = activeTab === t.id;
@@ -2183,8 +2764,8 @@ function TripSplitWorkspace() {
             {sortedExpenses.length === 0 ? (
               <div className="bg-white rounded-2xl border border-slate-200/80 p-10 text-center space-y-2">
                 <Receipt className="w-8 h-8 text-slate-300 mx-auto" />
-                <p className="text-sm font-semibold text-slate-700">No expenses found</p>
-                <p className="text-xs text-slate-500">Adjust your filters or log a new expense above.</p>
+                <p className="text-sm font-semibold text-slate-700">No expenses logged yet</p>
+                <p className="text-xs text-slate-500">Click "Add Expense" above to log your first trip bill.</p>
               </div>
             ) : (
               <div className="space-y-3">
@@ -2448,7 +3029,6 @@ function TripSplitWorkspace() {
                   </div>
                 </div>
 
-                {/* Live Location Filter Bar & Quick GPS Fallback */}
                 {mapViewMode === 'live' && (
                   <div className="px-5 py-3 bg-indigo-50/50 border-b border-indigo-100 flex flex-col sm:flex-row sm:items-center justify-between gap-2.5">
                     <div className="flex items-center gap-1.5 flex-wrap">
@@ -2509,7 +3089,7 @@ function TripSplitWorkspace() {
                         </div>
                         <div className="pt-2 border-t border-slate-200/80 w-full max-w-md space-y-1.5">
                           <div className="text-[11px] font-semibold text-slate-500">
-                            Or test Live Nearby instantly with a GPS pin:
+                            Or select a quick GPS pin:
                           </div>
                           <div className="flex items-center justify-center gap-1.5 flex-wrap">
                             {[CITY_COORDS[1], CITY_COORDS[4], CITY_COORDS[5], CITY_COORDS[6]].map((pin) => (
@@ -2778,7 +3358,6 @@ function TripSplitWorkspace() {
                                   updateTrip((p) => ({
                                     ...p,
                                     stops: p.stops.map((s) => (s.id === stop.id ? { ...s, modeToNext: m } : s)),
-                                    testLogs: { ...p.testLogs, modeChangeTested: true },
                                   }));
                                   showToast(`Updated leg to ${m.toUpperCase()}`);
                                 }}
@@ -2817,21 +3396,25 @@ function TripSplitWorkspace() {
         {activeTab === 'members' && (
           <section className="grid grid-cols-1 lg:grid-cols-3 gap-6">
             <div className="lg:col-span-2 space-y-4">
-              {/* Shareable Invite Link Bar */}
-              <div className="bg-white rounded-2xl border border-slate-200/80 p-4 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+              {/* Self-Contained Shareable Invite Link Bar */}
+              <div className="bg-white rounded-2xl border border-indigo-200/90 p-4 flex flex-col sm:flex-row sm:items-center justify-between gap-3 shadow-2xs">
                 <div className="min-w-0 space-y-1">
-                  <div className="text-xs font-bold text-slate-900 flex items-center gap-1.5">
+                  <div className="text-xs font-bold text-slate-900 flex items-center gap-1.5 flex-wrap">
                     <Link2 className="w-4 h-4 text-indigo-600" />
-                    Clickable Shareable Invite Link (Join with Gmail or Phone)
+                    <span>Cross-Device Invite Link</span>
+                    <span className="text-[10px] font-semibold px-2 py-0.5 rounded-full bg-emerald-50 text-emerald-700 border border-emerald-200">
+                      Opens directly on Join Meeting / Trip
+                    </span>
                   </div>
                   <button
                     type="button"
                     onClick={() => {
+                      setLandingError('');
                       setJoinInput(buildInviteUrl(trip));
-                      setGatewayTab('join');
-                      setShowGatewayModal(true);
+                      setLandingChoice('join');
+                      setHasEnteredWorkspace(false);
                     }}
-                    title="Click invite link to test friend join flow"
+                    title="Preview how friends see this invite link"
                     className="w-full text-left text-[11px] font-mono text-indigo-700 hover:text-indigo-900 underline bg-indigo-50/50 hover:bg-indigo-50 px-2.5 py-1.5 rounded-lg border border-indigo-200/80 truncate transition-colors"
                   >
                     {buildInviteUrl(trip)}
@@ -2842,18 +3425,16 @@ function TripSplitWorkspace() {
                     onClick={handleCopyInviteUrl}
                     className="px-3 py-2 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white text-xs font-semibold"
                   >
-                    Copy URL
+                    Copy Link
                   </button>
-                  <button
-                    onClick={() => {
-                      setJoinInput(buildInviteUrl(trip));
-                      setGatewayTab('join');
-                      setShowGatewayModal(true);
-                    }}
-                    className="px-3 py-2 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-800 text-xs font-semibold"
+                  <a
+                    href={whatsAppInviteHref}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="px-3 py-2 rounded-xl bg-emerald-50 hover:bg-emerald-100 text-emerald-700 border border-emerald-200 text-xs font-semibold"
                   >
-                    Open Invite Link
-                  </button>
+                    WhatsApp
+                  </a>
                 </div>
               </div>
 
@@ -2958,7 +3539,7 @@ function TripSplitWorkspace() {
                   {isSoloTrip ? 'Invite Friend (Upgrade to Group)' : 'Add Member / Late Joiner'}
                 </h3>
                 <p className="text-xs text-slate-500 mt-0.5">
-                  Join with Gmail ID or Phone Number, avatar & @tag_name.
+                  Add with Gmail ID or Phone Number, avatar & @tag_name.
                 </p>
               </div>
 
@@ -2996,7 +3577,6 @@ function TripSplitWorkspace() {
                     ...p,
                     mode: 'group',
                     members: [...p.members, nm],
-                    testLogs: { ...p.testLogs, lateJoinerTested: d > 1 || p.testLogs?.lateJoinerTested },
                   }));
                   setAddMemName('');
                   setAddMemGmail('');
@@ -3057,7 +3637,6 @@ function TripSplitWorkspace() {
                   />
                   <input
                     type="text"
-                    required
                     placeholder="@tag_name"
                     value={addMemTag}
                     onChange={(e) => setAddMemTag(e.target.value)}
@@ -3280,72 +3859,6 @@ function TripSplitWorkspace() {
             </div>
           </section>
         )}
-
-        {/* ================================================================== */}
-        {/* TAB 5: SECTION 5 EDGE-CASE TESTS                                   */}
-        {/* ================================================================== */}
-        {activeTab === 'tests' && (
-          <section className="bg-white rounded-2xl border border-slate-200/80 p-5 space-y-5">
-            <div className="flex items-center justify-between flex-wrap gap-3 border-b border-slate-100 pb-4">
-              <div>
-                <h2 className="text-lg font-bold text-slate-900">
-                  Section 5 Edge-Case Suite ({passedCount}/9 Verified)
-                </h2>
-                <p className="text-xs text-slate-500">
-                  One-click simulations for mid-trip early exit recalculation & circular debt simplification.
-                </p>
-              </div>
-              <div className="flex items-center gap-2 flex-wrap">
-                <button
-                  onClick={() => {
-                    const riya = trip.members.find((m) => m.id === 'm2') || trip.members[1];
-                    if (riya) openExitModal(riya, 3);
-                  }}
-                  className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-rose-50 hover:bg-rose-100 text-rose-700 border border-rose-200 text-xs font-semibold"
-                >
-                  <Play className="w-3.5 h-3.5" />
-                  Simulate Riya Leaves After Day 3
-                </button>
-                <button
-                  onClick={simulateCircularDebt}
-                  className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-indigo-50 hover:bg-indigo-100 text-indigo-700 border border-indigo-200 text-xs font-semibold"
-                >
-                  <Zap className="w-3.5 h-3.5" />
-                  Inject Circular Debt (A→B→C→A)
-                </button>
-                <button
-                  onClick={handleResetDemo}
-                  className="inline-flex items-center gap-1.5 px-3 py-2 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 text-xs font-semibold"
-                >
-                  <RotateCcw className="w-3.5 h-3.5" /> Reset
-                </button>
-              </div>
-            </div>
-
-            <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-3">
-              {edgeCases.map((tc) => (
-                <div
-                  key={tc.id}
-                  className={`p-4 rounded-xl border flex items-start gap-3 ${
-                    tc.passed ? 'bg-emerald-50/40 border-emerald-200/80' : 'bg-amber-50/40 border-amber-200/80'
-                  }`}
-                >
-                  {tc.passed ? (
-                    <CheckCircle2 className="w-5 h-5 text-emerald-600 shrink-0 mt-0.5" />
-                  ) : (
-                    <AlertCircle className="w-5 h-5 text-amber-500 shrink-0 mt-0.5" />
-                  )}
-                  <div className="space-y-1">
-                    <h4 className="text-xs font-bold text-slate-900">
-                      {tc.id}. {tc.title}
-                    </h4>
-                    <p className="text-[11px] text-slate-600 leading-relaxed">{tc.desc}</p>
-                  </div>
-                </div>
-              ))}
-            </div>
-          </section>
-        )}
       </main>
 
       {/* ==================================================================== */}
@@ -3385,7 +3898,6 @@ function TripSplitWorkspace() {
               </select>
             </div>
 
-            {/* Post-Exit Impacted Expenses */}
             <div className="space-y-2 max-h-56 overflow-y-auto">
               <div className="text-[11px] font-bold uppercase tracking-wider text-slate-400">
                 Post-Exit Expenses After Day {exitDayChoice} ({exitImpactList.length})
@@ -3443,7 +3955,6 @@ function TripSplitWorkspace() {
               )}
             </div>
 
-            {/* Live Net Balance Delta Preview */}
             <div className="bg-slate-50 rounded-xl p-3 border border-slate-200/80 space-y-2">
               <div className="text-[11px] font-bold uppercase tracking-wider text-slate-400">
                 Net Balance Impact Preview
@@ -3772,221 +4283,7 @@ function TripSplitWorkspace() {
       )}
 
       {/* ==================================================================== */}
-      {/* MODAL 4: START / JOIN TRIP GATEWAY (GMAIL OR PHONE + AVATAR + TAG)   */}
-      {/* ==================================================================== */}
-      {showGatewayModal && (
-        <div className="fixed inset-0 z-50 bg-slate-900/45 backdrop-blur-xs flex items-center justify-center p-4 overflow-y-auto">
-          <div className="bg-white rounded-2xl max-w-md w-full p-6 shadow-2xl border border-slate-200 space-y-4 my-8">
-            <div className="flex items-center justify-between">
-              <div className="inline-flex bg-slate-100 p-1 rounded-xl">
-                <button
-                  onClick={() => setGatewayTab('create')}
-                  className={`px-3.5 py-1.5 rounded-lg text-xs font-semibold ${
-                    gatewayTab === 'create' ? 'bg-white text-indigo-700 shadow-2xs' : 'text-slate-600'
-                  }`}
-                >
-                  Start New Trip
-                </button>
-                <button
-                  onClick={() => setGatewayTab('join')}
-                  className={`px-3.5 py-1.5 rounded-lg text-xs font-semibold ${
-                    gatewayTab === 'join' ? 'bg-white text-indigo-700 shadow-2xs' : 'text-slate-600'
-                  }`}
-                >
-                  Join via Code / Link
-                </button>
-              </div>
-              <button onClick={() => setShowGatewayModal(false)} className="text-slate-400 hover:text-slate-700">
-                <X className="w-5 h-5" />
-              </button>
-            </div>
-
-            {gatewayTab === 'create' ? (
-              <form onSubmit={handleCreateTrip} className="space-y-3">
-                <div className="grid grid-cols-2 gap-1.5 bg-slate-100 p-1 rounded-xl">
-                  <button
-                    type="button"
-                    onClick={() => setNewTripMode('group')}
-                    className={`py-1.5 rounded-lg text-xs font-semibold ${newTripMode === 'group' ? 'bg-white text-indigo-700 shadow-2xs' : 'text-slate-600'}`}
-                  >
-                    Group Trip
-                  </button>
-                  <button
-                    type="button"
-                    onClick={() => setNewTripMode('solo')}
-                    className={`py-1.5 rounded-lg text-xs font-semibold ${newTripMode === 'solo' ? 'bg-white text-teal-700 shadow-2xs' : 'text-slate-600'}`}
-                  >
-                    Solo Trip
-                  </button>
-                </div>
-
-                <input
-                  type="text"
-                  required
-                  placeholder="Trip Name (e.g. Goa New Year Squad)"
-                  value={newTripName}
-                  onChange={(e) => setNewTripName(e.target.value)}
-                  className="w-full px-3 py-2 rounded-xl border border-slate-200 text-xs"
-                />
-
-                <div className="grid grid-cols-2 gap-2">
-                  <input type="text" required placeholder="Origin" value={newTripOrigin} onChange={(e) => setNewTripOrigin(e.target.value)} className="px-3 py-2 rounded-xl border border-slate-200 text-xs" />
-                  <input type="text" required placeholder="Destination" value={newTripDestination} onChange={(e) => setNewTripDestination(e.target.value)} className="px-3 py-2 rounded-xl border border-slate-200 text-xs" />
-                </div>
-
-                <div className="grid grid-cols-3 gap-2">
-                  <input type="date" value={newTripStart} onChange={(e) => setNewTripStart(e.target.value)} className="px-2 py-2 rounded-xl border border-slate-200 text-xs" />
-                  <input type="date" value={newTripEnd} onChange={(e) => setNewTripEnd(e.target.value)} className="px-2 py-2 rounded-xl border border-slate-200 text-xs" />
-                  <input type="number" placeholder="Budget" value={newTripBudget} onChange={(e) => setNewTripBudget(e.target.value)} className="px-2 py-2 rounded-xl border border-slate-200 text-xs" />
-                </div>
-
-                <div className="grid grid-cols-2 gap-1 bg-slate-100 p-1 rounded-xl">
-                  <button
-                    type="button"
-                    onClick={() => setCreatorAuthMethod('gmail')}
-                    className={`inline-flex items-center justify-center gap-1.5 py-1.5 rounded-lg text-xs font-semibold ${
-                      creatorAuthMethod === 'gmail' ? 'bg-white text-indigo-700 shadow-2xs' : 'text-slate-600'
-                    }`}
-                  >
-                    <Mail className="w-3.5 h-3.5" /> Admin Gmail
-                  </button>
-                  <button
-                    type="button"
-                    onClick={() => setCreatorAuthMethod('phone')}
-                    className={`inline-flex items-center justify-center gap-1.5 py-1.5 rounded-lg text-xs font-semibold ${
-                      creatorAuthMethod === 'phone' ? 'bg-white text-indigo-700 shadow-2xs' : 'text-slate-600'
-                    }`}
-                  >
-                    <Phone className="w-3.5 h-3.5" /> Admin Phone
-                  </button>
-                </div>
-
-                {creatorAuthMethod === 'gmail' ? (
-                  <input type="email" required placeholder="Admin Gmail (@gmail.com)" value={creatorGmail} onChange={(e) => setCreatorGmail(e.target.value)} className="w-full px-3 py-2 rounded-xl border border-slate-200 text-xs" />
-                ) : (
-                  <input type="tel" required placeholder="Admin Phone (+91 98765 43210)" value={creatorPhone} onChange={(e) => setCreatorPhone(e.target.value)} className="w-full px-3 py-2 rounded-xl border border-slate-200 text-xs" />
-                )}
-
-                <div className="grid grid-cols-2 gap-2">
-                  <input type="text" required placeholder="Admin Name" value={creatorName} onChange={(e) => setCreatorName(e.target.value)} className="px-3 py-2 rounded-xl border border-slate-200 text-xs" />
-                  <input type="text" required placeholder="@tag_name" value={creatorTag} onChange={(e) => setCreatorTag(e.target.value)} className="px-3 py-2 rounded-xl border border-slate-200 text-xs" />
-                </div>
-
-                <div className="grid grid-cols-4 gap-1.5">
-                  {AVATAR_PRESETS.map((av) => (
-                    <button
-                      key={av.id}
-                      type="button"
-                      onClick={() => setCreatorAvatar(av.emoji)}
-                      className={`py-1.5 rounded-lg border text-sm ${creatorAvatar === av.emoji ? 'bg-indigo-50 border-indigo-500' : 'border-slate-200'}`}
-                    >
-                      {av.emoji}
-                    </button>
-                  ))}
-                </div>
-
-                {newTripMode === 'group' && (
-                  <input
-                    type="text"
-                    placeholder="Co-travellers (comma-separated, optional)"
-                    value={coTravellers}
-                    onChange={(e) => setCoTravellers(e.target.value)}
-                    className="w-full px-3 py-2 rounded-xl border border-slate-200 text-xs"
-                  />
-                )}
-
-                <button type="submit" className="w-full py-2.5 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white text-xs font-semibold">
-                  Create {newTripMode === 'solo' ? 'Solo' : 'Group'} Trip
-                </button>
-              </form>
-            ) : (
-              <form onSubmit={handleJoinTrip} className="space-y-3">
-                <p className="text-xs text-slate-500">
-                  Enter a group code or paste/click a trip link. Demo:{' '}
-                  <button type="button" onClick={() => setJoinInput('RAJ202')} className="font-mono font-bold text-indigo-600 underline">RAJ202</button> ·{' '}
-                  <button type="button" onClick={() => setJoinInput('CRG101')} className="font-mono font-bold text-teal-600 underline">CRG101</button>
-                </p>
-                <input
-                  type="text"
-                  required
-                  placeholder="Group Code (RAJ202) or Invite Link (?join=RAJ202)"
-                  value={joinInput}
-                  onChange={(e) => setJoinInput(e.target.value)}
-                  className="w-full px-3 py-2 rounded-xl border border-slate-200 text-xs font-mono"
-                />
-
-                <div className="grid grid-cols-2 gap-1 bg-slate-100 p-1 rounded-xl">
-                  <button
-                    type="button"
-                    onClick={() => setJoinAuthMethod('gmail')}
-                    className={`inline-flex items-center justify-center gap-1.5 py-1.5 rounded-lg text-xs font-semibold ${
-                      joinAuthMethod === 'gmail' ? 'bg-white text-indigo-700 shadow-2xs' : 'text-slate-600'
-                    }`}
-                  >
-                    <Mail className="w-3.5 h-3.5" /> Gmail ID
-                  </button>
-                  <button
-                    type="button"
-                    onClick={() => setJoinAuthMethod('phone')}
-                    className={`inline-flex items-center justify-center gap-1.5 py-1.5 rounded-lg text-xs font-semibold ${
-                      joinAuthMethod === 'phone' ? 'bg-white text-indigo-700 shadow-2xs' : 'text-slate-600'
-                    }`}
-                  >
-                    <Phone className="w-3.5 h-3.5" /> Phone Number
-                  </button>
-                </div>
-
-                {joinAuthMethod === 'gmail' ? (
-                  <input
-                    type="email"
-                    required
-                    placeholder="yourname@gmail.com (Required)"
-                    value={joinGmail}
-                    onChange={(e) => setJoinGmail(e.target.value)}
-                    className="w-full px-3 py-2 rounded-xl border border-slate-200 text-xs"
-                  />
-                ) : (
-                  <input
-                    type="tel"
-                    required
-                    placeholder="+91 98765 43210 (10-digit Phone)"
-                    value={joinPhone}
-                    onChange={(e) => setJoinPhone(e.target.value)}
-                    className="w-full px-3 py-2 rounded-xl border border-slate-200 text-xs"
-                  />
-                )}
-
-                <div className="grid grid-cols-2 gap-2">
-                  <input type="text" required placeholder="Your Name" value={joinName} onChange={(e) => setJoinName(e.target.value)} className="px-3 py-2 rounded-xl border border-slate-200 text-xs" />
-                  <input type="text" required placeholder="@tag_name" value={joinTag} onChange={(e) => setJoinTag(e.target.value)} className="px-3 py-2 rounded-xl border border-slate-200 text-xs" />
-                </div>
-                <div className="grid grid-cols-4 gap-1.5">
-                  {AVATAR_PRESETS.map((av) => (
-                    <button
-                      key={av.id}
-                      type="button"
-                      onClick={() => setJoinAvatar(av.emoji)}
-                      className={`py-1.5 rounded-lg border text-sm ${joinAvatar === av.emoji ? 'bg-indigo-50 border-indigo-500' : 'border-slate-200'}`}
-                    >
-                      {av.emoji}
-                    </button>
-                  ))}
-                </div>
-                <div className="flex items-center gap-2">
-                  <span className="text-xs text-slate-600 font-medium">Joining on Day:</span>
-                  <input type="number" min={1} max={30} value={joinDay} onChange={(e) => setJoinDay(e.target.value)} className="w-20 px-3 py-1.5 rounded-xl border border-slate-200 text-xs font-bold" />
-                </div>
-                <button type="submit" className="w-full py-2.5 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white text-xs font-semibold">
-                  Join Trip with {joinAuthMethod === 'gmail' ? 'Gmail ID' : 'Phone Number'}
-                </button>
-              </form>
-            )}
-          </div>
-        </div>
-      )}
-
-      {/* ==================================================================== */}
-      {/* MODAL 5: ADD / INSERT STOP                                           */}
+      {/* MODAL 4: ADD / INSERT STOP                                           */}
       {/* ==================================================================== */}
       {showAddStop && (
         <div className="fixed inset-0 z-50 bg-slate-900/45 backdrop-blur-xs flex items-center justify-center p-4">
@@ -4022,29 +4319,29 @@ function TripSplitWorkspace() {
       )}
 
       {/* ==================================================================== */}
-      {/* MODAL 6: README & ALGORITHM LOGIC                                    */}
+      {/* MODAL 5: CALCULATION RULES                                           */}
       {/* ==================================================================== */}
       {showReadmeModal && (
         <div className="fixed inset-0 z-50 bg-slate-900/45 backdrop-blur-xs flex items-center justify-center p-4 overflow-y-auto">
           <div className="bg-white rounded-2xl max-w-xl w-full p-6 shadow-2xl border border-slate-200 space-y-4 my-8">
             <div className="flex items-center justify-between border-b border-slate-100 pb-3">
-              <h3 className="text-base font-bold text-slate-900">TripSplit — Deterministic Logic & Architecture</h3>
+              <h3 className="text-base font-bold text-slate-900">TripSplit — Splitting & Settlement Rules</h3>
               <button onClick={() => setShowReadmeModal(false)} className="text-slate-400 hover:text-slate-700">
                 <X className="w-5 h-5" />
               </button>
             </div>
             <div className="space-y-3 text-xs text-slate-600 leading-relaxed">
               <div className="p-3 rounded-xl bg-slate-50 border border-slate-200/80">
-                <strong className="text-slate-900 block mb-1">1. Integer-Paise Precision</strong>
-                All expenses and shares are computed in integer paise (1 INR = 100p). Uneven splits (e.g., ₹1,000 ÷ 3) distribute exact remainder paise deterministically so shares always sum to the exact bill total.
+                <strong className="text-slate-900 block mb-1">1. Exact Integer-Paise Precision</strong>
+                All expenses and shares are computed in integer paise (1 INR = 100p). Uneven splits distribute exact remainder paise deterministically so shares always sum to the exact bill total.
               </div>
               <div className="p-3 rounded-xl bg-slate-50 border border-slate-200/80">
-                <strong className="text-slate-900 block mb-1">2. Bulletproof Mid-Trip Exit Recalculation</strong>
-                Marking a member as left after Day X previews all post-exit expenses with per-expense opt-out toggles (for non-refundable bookings), preserves payer credit if the leaver paid upfront, shows live Before → After net deltas, and stores a snapshot for 1-click Undo/Rejoin.
+                <strong className="text-slate-900 block mb-1">2. Mid-Trip Exit Recalculation</strong>
+                Marking a member as left after Day X previews all post-exit expenses with per-expense opt-out toggles, preserves payer credit if the leaver paid upfront, and supports 1-click Undo/Rejoin.
               </div>
               <div className="p-3 rounded-xl bg-slate-50 border border-slate-200/80">
                 <strong className="text-slate-900 block mb-1">3. Minimum-Cash-Flow Settlement</strong>
-                Net balances (Paid − Consumed) are matched greedily between sorted debtors and creditors, collapsing circular debts (A→B→C→A) into at most N − 1 transfers.
+                Net balances (Paid − Consumed) are matched greedily between sorted debtors and creditors, collapsing circular debts into at most N − 1 transfers.
               </div>
             </div>
             <div className="flex justify-end">
